@@ -1,24 +1,17 @@
-
 import { motion } from "framer-motion";
 import {
   CalendarDays,
   Clock,
   MapPin,
   ArrowUpRight,
-  PlayCircle,
 } from "lucide-react";
 import { EventsNews } from "./EventsData";
-
-
+import Edition5 from "../../assets/Edition5.png";
 
 function UpcomingEventsSection() {
-
-const {UpComingEvents} = EventsNews
-
-    const extracted = UpComingEvents();
-
-const event = extracted[0]
-
+  const { UpComingEvents } = EventsNews;
+  const extracted = UpComingEvents();
+  const event = extracted[0];
 
   return (
     <section className="px-6 py-20 md:px-10 md:py-24">
@@ -50,36 +43,14 @@ const event = extracted[0]
         >
           <div className="grid lg:grid-cols-2">
 
-            {/* YouTube Video */}
-            {/* <div className="relative aspect-video bg-slate-950 lg:aspect-auto lg:min-h-[420px]">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${event.videoId}`}
-                title="DORiSA Consult Promotional Video"
-                className="absolute inset-0 h-full w-full"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            {/* Event Image */}
+            <div className="relative min-h-[280px] overflow-hidden bg-slate-100 lg:min-h-[520px]">
+              <img
+                src={Edition5}
+                alt="DORiSA Consult Upcoming Business Advocacy Forum"
+                className="absolute inset-0 h-full w-full object-cover"
               />
-            </div> */}
-
-
-<div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-xl border border-amber-500/20 bg-slate-950 lg:aspect-auto lg:min-h-[420px]">
-  <div className="text-center">
-    <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-amber-400/40 bg-amber-400/10">
-      <PlayCircle className="h-8 w-8 text-amber-400" />
-    </div>
-
-    <h3 className="text-xl font-bold text-white">
-      Promotional Video Coming Soon
-    </h3>
-
-    <p className="mt-2 text-sm text-slate-400">
-      Our video will be available here shortly.
-    </p>
-  </div>
-</div>
-
+            </div>
 
             {/* Event Information */}
             <div className="flex flex-col justify-center p-7 md:p-10">

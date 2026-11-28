@@ -3,6 +3,7 @@ import Edition2 from "../../assets/flyer.jpg"
 import Logo from "../../assets/Logo.jpg"
 import Edition3 from "../../assets/Edition3.jpg"
 import Edition4 from "../../assets/Edition4.jpeg"
+import Edition5 from "../../assets/Edition5.png"
 
 
 
@@ -70,6 +71,27 @@ return upcoming;
 EventsPost() {
 
   const Referrential = [
+
+{
+  title:
+    "Positioning Agribusiness, Retailers and Service Businesses for Sustainable Growth",
+
+  description:
+    "DORiSA Consult presents the 5th Edition of the Business Advocacy Forum & Counselling Series, bringing together entrepreneurs and business owners across agribusiness, retail and service sectors. The forum will explore practical strategies for strengthening business operations, improving market positioning, building credibility and achieving sustainable growth.",
+
+  date: "9 December 2026",
+
+  image: Edition5,
+
+  time: "7:00 PM GMT",
+
+  location: "Microsoft Teams",
+
+  sources: [],
+},
+
+
+
 {
   title:
     "Funding Your Growth: Navigating Loans, Grants & Investor Readiness in Ghana",
