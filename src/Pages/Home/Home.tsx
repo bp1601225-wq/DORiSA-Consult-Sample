@@ -1,218 +1,303 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, CheckCircle2, Sparkles } from 'lucide-react'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Sparkles,
+  CalendarDays
+} from 'lucide-react'
 import { Link } from 'react-router'
 import { Reveal } from '../PagePrimitives'
+import logo from  "../../Pages/Pictures/logo.jpg"
 
-const focusAreas = ['Business Strategy', 'Team Development', 'Sustainable Growth']
+const focusAreas = [
+  'Business Strategy',
+  'Leadership Development',
+  'Sustainable Growth',
+]
 
 const serviceCards = [
-  ['01', 'Strategic Planning', 'Set clear priorities and build practical strategies for growth.'],
-  [
-    '02',
-    'Team & Leadership Development',
-    'Strengthen leaders and teams through better communication and accountability.',
-  ],
-  [
-    '03',
-    'Systems & Operations',
-    'Improve efficiency with effective systems and everyday processes.',
-  ],
+  {
+    number: '01',
+    title: 'Strategic Planning',
+    description:
+      'Set clear priorities and develop practical strategies that move your organisation forward.',
+  },
+  {
+    number: '02',
+    title: 'Team & Leadership',
+    description:
+      'Build stronger leaders and teams through effective communication and accountability.',
+  },
+  {
+    number: '03',
+    title: 'Systems & Operations',
+    description:
+      'Improve organisational performance through effective systems and processes.',
+  },
 ]
 
 function Home() {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_80%_50%,#fff5df_0%,#ffffff_46%)]">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 pb-20 pt-16 sm:px-8 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-12 lg:pb-28 lg:pt-24">
-          <div className="relative z-10">
-            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-amber-200 bg-amber-50/80 px-5 py-3 text-xs font-bold tracking-[0.2em] text-[#a95610] sm:text-sm">
-              <Sparkles className="text-[#d88418]" size={19} />
-              BUSINESS CONSULTING &amp; ADVISORY
-            </div>
-            <h1 className="max-w-3xl text-5xl font-black leading-[1.04] tracking-[-0.055em] text-[#0b1022] sm:text-6xl lg:text-7xl xl:text-[84px]">
-              Building
-              <span className="block text-[#d8780b]">better businesses</span>
-              for the future.
-            </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600 sm:text-xl sm:leading-9">
-              We help businesses and organisations plan better, build strong teams, improve their
-              work and achieve lasting growth.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                className="inline-flex items-center gap-3 rounded-full bg-[#080d1e] px-7 py-4 font-bold text-white transition hover:bg-[#c77618]"
-                to="/contact"
-              >
-                Talk to Us <ArrowUpRight className="text-amber-400" size={20} />
-              </Link>
-              <Link
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-7 py-4 font-bold text-slate-700 transition hover:border-amber-300 hover:text-[#b6630b]"
-                to="/services"
-              >
-                Our Services
-              </Link>
-            </div>
-            <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-semibold text-slate-600">
-              {focusAreas.map((item) => (
-                <span className="inline-flex items-center gap-2" key={item}>
-                  <CheckCircle2 size={17} className="text-[#d8780b]" />
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
+      {/* Hero */}
 
-          <motion.div
-            animate={{ y: [0, -8, 0] }}
-            className="relative mx-auto w-full max-w-[610px] lg:mt-6"
-            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <div className="absolute -right-7 -top-8 size-36 rounded-full bg-amber-100/80 blur-3xl" />
-            <div className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-100 p-3 shadow-[0_32px_90px_-40px_rgba(16,22,41,0.35)]">
-              <img
-                alt="Placeholder image of a team planning together"
-                className="h-[400px] w-full rounded-[1.5rem] object-cover sm:h-[500px]"
-                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
-              />
-              <div className="absolute inset-x-3 bottom-3 rounded-b-[1.5rem] bg-gradient-to-t from-[#101629]/90 via-[#101629]/45 to-transparent px-7 pb-7 pt-24 text-white">
-                <p className="text-xs font-bold tracking-[0.2em] text-amber-300">DORISA CONSULT</p>
-                <p className="mt-2 max-w-md text-2xl font-bold leading-tight">
-                  Helping businesses make better decisions and grow.
-                </p>
-              </div>
-            </div>
-            <div className="absolute -left-4 top-12 rounded-2xl border border-white bg-white/95 p-5 shadow-xl sm:-left-12">
-              <p className="text-xs text-slate-500">Our Philosophy</p>
-              <p className="mt-1 font-bold text-[#101629]">Clarity → Strategy → Growth</p>
-            </div>
-            <div className="absolute -bottom-8 right-3 flex items-center gap-3 rounded-2xl border border-white bg-white p-4 shadow-xl sm:-right-8 sm:p-5">
-              <span className="grid size-11 place-items-center rounded-full bg-amber-50 text-[#c77618]">
-                <CheckCircle2 size={22} />
-              </span>
-              <span>
-                <span className="block text-xs text-slate-500">Our Focus</span>
-                <span className="block font-bold text-[#101629]">Lasting Growth</span>
-              </span>
-            </div>
-          </motion.div>
+<section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_80%_45%,#f5ebdd_0%,#ffffff_55%)]">
+  <div className="mx-auto grid max-w-[1320px] items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:px-10 lg:py-16">
+
+    {/* Hero Content */}
+    <div className="relative z-10">
+      <Reveal delay={0.1}>
+        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#B7791F]/25 bg-[#FAF6EF] px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-[#A36A18]">
+          <Sparkles size={14} />
+          BUSINESS CONSULTING & ADVISORY
         </div>
-      </section>
+      </Reveal>
 
-      <Reveal className="px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <Reveal delay={0.2}>
+        <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.1] tracking-tight text-[#14213E] sm:text-5xl lg:text-[58px]">
+          Building better businesses
+          <span className="block text-amber-600">
+            for the future.
+          </span>
+        </h1>
+      </Reveal>
+
+      <Reveal delay={0.3}>
+        <p className="mt-5 max-w-xl text-[15px] leading-7 text-slate-600">
+          We help businesses and organisations plan better, develop
+          stronger teams, improve performance and achieve lasting growth.
+        </p>
+      </Reveal>
+
+      <Reveal delay={0.4}>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 rounded-md bg-[#14213E] px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#B7791F]"
+          >
+            Let's Talk <ArrowUpRight size={16} />
+          </Link>
+
+          <Link
+            to="/services"
+            className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-[#14213E] transition-all duration-200 hover:border-[#B7791F] hover:text-[#A36A18]"
+          >
+            Explore Services <ArrowRight size={15} />
+          </Link>
+
+          <Link
+            to="/events"
+            className="inline-flex items-center gap-2 rounded-md border border-amber-600 bg-[#FAF6EF] px-5 py-3 text-sm font-semibold text-[#A36A18] transition-all duration-200 hover:border-[#B7791F] hover:bg-[#F5EBDD]"
+          >
+            <CalendarDays size={16} />
+            Upcoming Events
+            <ArrowUpRight size={15} />
+          </Link>
+        </div>
+      </Reveal>
+
+      <Reveal delay={0.5}>
+        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+          {focusAreas.map((item) => (
+            <span
+              key={item}
+              className="inline-flex items-center gap-2 text-xs font-medium text-slate-600"
+            >
+              <CheckCircle2 size={15} className="text-[#B7791F]" />
+              {item}
+            </span>
+          ))}
+        </div>
+      </Reveal>
+    </div>
+
+    {/* Hero Image */}
+    <Reveal delay={0.3}>
+      <div className="relative mx-auto w-full max-w-[560px]">
+        <div className="overflow-hidden rounded-xl border border-[#B7791F]/20 bg-white p-2 shadow-[0_24px_65px_-30px_rgba(20,33,62,0.28)]">
+          <img
+            src={logo}
+            alt="DORiSA Consult professional consulting"
+            className="h-[320px] w-full rounded-lg object-cover sm:h-[410px]"
+          />
+
+          <div className="absolute inset-x-2 bottom-2 rounded-b-lg bg-gradient-to-t from-[#14213E]/95 via-[#14213E]/50 to-transparent px-5 pb-5 pt-20 text-white">
+            <p className="text-[10px] font-bold tracking-[0.2em] text-[#D6A653]">
+              DORiSA CONSULT
+            </p>
+            <p className="mt-2 max-w-sm text-lg font-semibold leading-snug sm:text-xl">
+              Better decisions. Stronger organisations.
+            </p>
+          </div>
+        </div>
+
+        <div className="absolute -left-3 top-8 hidden rounded-lg border border-[#B7791F]/20 bg-white px-4 py-3 shadow-lg sm:block">
+          <p className="text-[10px] font-medium text-slate-500">
+            OUR APPROACH
+          </p>
+          <p className="mt-1 text-xs font-bold tracking-wide text-[#14213E]">
+            Clarity. Strategy. Growth.
+          </p>
+          <div className="mt-2 h-0.5 w-10 bg-[#B7791F]" />
+        </div>
+      </div>
+    </Reveal>
+
+  </div>
+</section>
+
+
+      {/* Services */}
+      <Reveal className="px-5 py-14 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-[1320px]">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-extrabold tracking-[0.24em] text-[#c77618]">WHAT WE DO</p>
-              <h2 className="mt-4 text-4xl font-black tracking-tight text-[#101629] sm:text-5xl">
-                Solutions designed to move your business forward.
+              <p className="text-[10px] font-bold tracking-[0.2em] text-[#c77618]">
+                WHAT WE DO
+              </p>
+
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#101629] sm:text-4xl">
+                Practical solutions. Meaningful results.
               </h2>
-              <p className="mt-5 text-lg leading-8 text-slate-600">
-                We work with businesses and organizations to turn challenges into opportunities
-                through practical strategy, stronger teams, effective systems, and sustainable
-                growth.
+
+              <p className="mt-3 text-sm leading-6 text-slate-600">
+                We help organisations address challenges, improve performance
+                and build for sustainable success.
               </p>
             </div>
+
             <Link
-              className="inline-flex shrink-0 items-center gap-2 font-bold text-[#b6630b]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#b6630b] transition hover:gap-3"
               to="/services"
             >
-              View all services <ArrowRight size={18} />
+              All services <ArrowRight size={16} />
             </Link>
           </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {serviceCards.map(([number, title, description], index) => (
+
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {serviceCards.map((service, index) => (
               <motion.article
-                className="rounded-3xl border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:border-amber-200 hover:shadow-xl hover:shadow-slate-200/60"
-                initial={{ opacity: 0, y: 20 }}
-                key={number}
-                transition={{ duration: 0.45, delay: index * 0.1 }}
-                viewport={{ once: true, amount: 0.2 }}
+                key={service.number}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.35, delay: index * 0.08 }}
+                className="group rounded-xl border border-slate-200 bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-amber-300 hover:shadow-lg"
               >
-                <span className="text-sm font-extrabold tracking-[0.18em] text-[#cb7618]">
-                  {number}
+                <span className="text-xs font-bold tracking-widest text-[#c77618]">
+                  {service.number}
                 </span>
-                <h3 className="mt-7 text-xl font-extrabold leading-snug text-[#101629]">{title}</h3>
-                <p className="mt-4 text-sm leading-6 text-slate-600">{description}</p>
+
+                <h3 className="mt-4 text-base font-bold text-[#14213e]">
+                  {service.title}
+                </h3>
+
+                <p className="mt-2 text-[13px] leading-6 text-slate-600">
+                  {service.description}
+                </p>
+
+                <Link
+                  to="/services"
+                  className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#b6630b] transition-all group-hover:gap-3"
+                >
+                  Learn more <ArrowRight size={14} />
+                </Link>
               </motion.article>
             ))}
           </div>
         </div>
       </Reveal>
 
-      <Reveal className="bg-[#111a31] px-5 py-16 text-white sm:px-8 lg:px-12 lg:py-20">
-        <div className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+      {/* CTA */}
+      <Reveal className="bg-[#14213e] px-5 py-10 text-white sm:px-8 lg:px-10">
+        <div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-5 md:flex-row md:items-center">
           <div>
-            <p className="text-xs font-bold tracking-[0.24em] text-amber-300">
-              LET&apos;S BUILD SOMETHING BETTER
+            <p className="text-[10px] font-bold tracking-[0.2em] text-amber-300">
+              LET'S WORK TOGETHER
             </p>
-            <h2 className="mt-3 max-w-2xl text-3xl font-extrabold sm:text-4xl">
-              Have a challenge your organization needs to solve?
+
+            <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+              Ready to move your organisation forward?
             </h2>
           </div>
+
           <Link
-            className="inline-flex shrink-0 items-center gap-3 rounded-full bg-white px-7 py-4 font-bold text-[#101629] transition hover:bg-amber-300"
             to="/contact"
+            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[#c77618] px-5 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-[#14213e]"
           >
-            Let&apos;s Talk <ArrowUpRight size={19} />
+            Let's Talk <ArrowUpRight size={16} />
           </Link>
         </div>
       </Reveal>
 
-      <Reveal className="px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-        <div className="mx-auto grid max-w-[1320px] items-center gap-12 lg:grid-cols-[1fr_1fr]">
+      {/* About */}
+      <Reveal className="px-5 py-14 sm:px-8 lg:px-10">
+        <div className="mx-auto grid max-w-[1320px] items-center gap-9 lg:grid-cols-2">
           <div>
-            <p className="text-xs font-extrabold tracking-[0.24em] text-[#c77618]">WHO WE ARE</p>
-            <h2 className="mt-4 text-4xl font-black leading-tight tracking-tight text-[#101629] sm:text-5xl">
-              Building people.
-              <span className="block text-[#c77618]">Transforming institutions.</span>
-            </h2>
-            <p className="mt-6 text-lg leading-8 text-slate-600">
-              DORiSA Consult is a management consultancy rooted in Ghana and Africa, helping
-              individuals and institutions harness their full potential, improve performance and
-              achieve sustainable results through people-centered, globally relevant solutions.
+            <p className="text-[10px] font-bold tracking-[0.2em] text-[#c77618]">
+              WHO WE ARE
             </p>
+
+            <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#101629] sm:text-4xl">
+              Building people.
+              <span className="block text-[#c77618]">
+                Transforming institutions.
+              </span>
+            </h2>
+
+            <p className="mt-4 max-w-xl text-sm leading-7 text-slate-600">
+              DORiSA Consult is a management consultancy rooted in Ghana
+              and Africa, helping individuals and institutions harness
+              their potential, improve performance and achieve sustainable
+              results through people-centred, globally relevant solutions.
+            </p>
+
             <Link
-              className="mt-7 inline-flex items-center gap-2 font-bold text-[#b6630b]"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#b6630b] transition hover:gap-3"
               to="/about"
             >
-              Learn about DORiSA <ArrowRight size={18} />
+              About DORiSA <ArrowRight size={16} />
             </Link>
           </div>
+
           <div className="relative">
             <img
-              alt="Placeholder image of a collaborative business discussion"
-              className="h-[360px] w-full rounded-[2rem] object-cover sm:h-[430px]"
+              alt="Professionals in a collaborative business discussion"
+              className="h-[300px] w-full rounded-xl object-cover sm:h-[380px]"
               src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85"
             />
-            <div className="absolute -bottom-5 right-4 rounded-2xl bg-[#d8780b] p-5 text-white shadow-xl sm:right-8">
-              <p className="text-2xl font-black">Africa-rooted.</p>
-              <p className="mt-1 text-sm font-semibold">Globally respected.</p>
+
+            <div className="absolute bottom-4 right-4 rounded-lg bg-[#c77618] px-4 py-3 text-white shadow-lg">
+              <p className="text-lg font-bold">Africa-rooted.</p>
+              <p className="text-xs font-medium">Globally connected.</p>
             </div>
           </div>
         </div>
       </Reveal>
 
-      <Reveal className="bg-[#f7f8fa] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+      {/* Events */}
+      <Reveal className="bg-[#f7f8fa] px-5 py-10 sm:px-8 lg:px-10">
         <div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-5 md:flex-row md:items-center">
           <div>
-            <p className="text-xs font-extrabold tracking-[0.24em] text-[#c77618]">UPCOMING EVENTS</p>
-            <h2 className="mt-3 text-3xl font-black text-[#101629]">
-              Learn, connect and grow with DORiSA.
+            <p className="text-[10px] font-bold tracking-[0.2em] text-[#c77618]">
+              EVENTS & ENGAGEMENTS
+            </p>
+
+            <h2 className="mt-2 text-2xl font-bold text-[#101629] sm:text-3xl">
+              Knowledge. Conversations. Opportunities.
             </h2>
+
+            <p className="mt-2 text-sm text-slate-600">
+              Connect, exchange ideas and grow with our community.
+            </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            {['Business Strategy', 'Team Development', 'Sustainable Growth'].map((topic) => (
-              <span
-                className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700"
-                key={topic}
-              >
-                {topic}
-              </span>
-            ))}
-          </div>
-          <Link className="inline-flex items-center gap-2 font-bold text-[#b6630b]" to="/events">
-            View events <ArrowRight size={18} />
+
+          <Link
+            className="inline-flex shrink-0 items-center gap-2 rounded-md border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-[#14213e] transition hover:border-[#c77618] hover:text-[#c77618]"
+            to="/events"
+          >
+            Explore Events <ArrowRight size={16} />
           </Link>
         </div>
       </Reveal>

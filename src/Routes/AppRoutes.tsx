@@ -8,12 +8,23 @@ import Sessions from '../Pages/Sessions/Sessions'
 import Services from '../Pages/Services/Services'
 import SiteLayout from '../Pages/SiteLayout'
 import SpeakersAndProfile from '../Pages/SpeakersAndProfile/SpeakersAndProfile'
+import AdminLogin from '../Pages/AdminPortal/Login'
+import AdminLayout from '../Pages/Admin/Layout/AdminLayout'
+import Dashboard from '../Pages/Admin/AdminPages/Dashboard'
+import AdminSessions from '../Pages/Admin/AdminPages/admin-sessions'
+import AdminEvents from '../Pages/Admin/AdminPages/AdminEvent'
+
 
 function App() {
   return (
     <Routes>
+
+
+        <Route path="/admin-portal" element={<AdminLogin />} />
+
       <Route element={<SiteLayout />}>
         <Route index element={<Home />} />
+        
         <Route path="services" element={<Services />} />
         <Route path="contact" element={<Contact />} />
         <Route path="/about" element={<AboutUs />} />
@@ -22,6 +33,18 @@ function App() {
         <Route path="events" element={<Events />} />
         <Route path="daily-motivational-quotes" element={<DailyMotivation />} />
         <Route path="*" element={<Home />} />
+      </Route>
+
+
+      <Route element={<AdminLayout />}>
+        {/* <Route index element={<Home />} /> */}
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/admin-events" element={<AdminEvents />} />
+
+
+        
+      
+        
       </Route>
     </Routes>
   )
