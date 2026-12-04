@@ -1,9 +1,12 @@
 
 import { useState } from 'react'
 import { useForm, useFieldArray } from 'react-hook-form'
+import type { SubmitHandler } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useDropzone } from 'react-dropzone'
+import type { EventType } from '../../../../GlobalTypes'
+
 
 import {
 Plus,
@@ -20,19 +23,18 @@ import { errorClass, inputClass, labelClass } from './utils'
 
 // Validation
 const eventSchema = z.object({
+imageURL: z.string(),
 date: z.string().min(1, 'Event date is required'),
+EventTitle:z.string().min(10, `Event title is required`),
 description: z.string().min(1, 'Event description is required'),
 Links: z.array(
-  z.object({
-    LinkUrls: z.array(
-      z.string().url('Enter a valid URL').or(z.literal(''))
-    ),
-  })
-).optional().default([]),
+z.object({
+LinkUrls: z.array(
+z.string().url('Enter a valid URL').or(z.literal(''))
+),
 })
-
-type EventFormData = z.infer<typeof eventSchema>
-
+),
+})
 
 interface AdminEventsProps {
 onSubmit?: (formData: FormData) => void | Promise<void>
@@ -47,9 +49,10 @@ register,
 control,
 handleSubmit,
 formState: { errors, isSubmitting },
-} = useForm<EventFormData>({
+} = useForm<EventType>({
 resolver: zodResolver(eventSchema),
 defaultValues: {
+imageURL: '',
 date: '',
 description: '',
 Links: [{ LinkUrls: [''] }],
@@ -61,9 +64,7 @@ control,
 name: 'Links',
 })
 
-
-
-//   React drop zones image upload
+// Image upload
 const { getRootProps, getInputProps, isDragActive } = useDropzone({
 onDrop: (acceptedFiles) => {
 const file = acceptedFiles[0]
@@ -72,6 +73,7 @@ if (!file) return
 setImage(file)
 setPreview(URL.createObjectURL(file))
 },
+
 accept: {
 'image/jpeg': ['.jpg', '.jpeg'],
 'image/png': ['.png'],
@@ -88,25 +90,33 @@ setImage(null)
 setPreview('')
 }
 
-const submitEvent = async (data: EventFormData) => {
-if (!image) return
 
-const formData = new FormData()
+//  Submit Event
+const submitEvent: SubmitHandler<EventType> = async (data) => {
+  console.log('1. Form Data:', data)
 
-formData.append('image', image)
-formData.append('date', data.date)
-formData.append('description', data.description)
+  if (!image) {
+    console.log('No image selected')
+    return
+  }
 
-formData.append(
-'Links',
-JSON.stringify(
-data.Links.filter((item) =>
-item.LinkUrls.some((url) => url.trim())
-)
-)
-)
+  const formData = new FormData()
 
-await onSubmit?.(formData)
+  formData.append('image', image)
+  formData.append('date', data.date)
+  formData.append('description', data.description)
+
+  formData.append(
+    'Links',
+    JSON.stringify(
+      data.Links.filter((item) =>
+        item.LinkUrls.some((url) => url.trim())
+      )
+    )
+  )
+
+
+
 }
 
 return (
@@ -114,7 +124,7 @@ return (
 <div className="mx-auto max-w-4xl">
 
 {/* Header */}
-<Reveal>
+<Reveal delay={0.1}>
 <div className="mb-8">
 <div className="mb-2 flex items-center gap-2">
 <span className="h-1.5 w-1.5 rounded-full bg-amber-600" />
@@ -136,7 +146,7 @@ Add an event and its relevant information to the website.
 <form onSubmit={handleSubmit(submitEvent)} className="space-y-6">
 
 {/* Event Information */}
-<Reveal>
+<Reveal delay={0.2}>
 <div className="rounded-xl border border-slate-200 bg-white">
 
 <div className="border-b border-slate-100 px-6 py-5">
@@ -214,6 +224,29 @@ Add an event and its relevant information to the website.
     )}
 </div>
 
+
+
+{/* Event title */}
+<div className="sm:col-span-2">
+    <label className={labelClass}>
+    Event Title <span className="text-red-500">*</span>
+    </label>
+
+    <div className="relative">
+   
+    <input
+        {...register('EventTitle')}
+        className={`${inputClass} pl-10`}
+    />
+    </div>
+
+    {errors.date && (
+    <p className={errorClass}>{errors.date.message}</p>
+    )}
+</div>
+
+
+
 {/* Date */}
 <div className="sm:col-span-2">
     <label className={labelClass}>
@@ -261,7 +294,7 @@ Add an event and its relevant information to the website.
 </Reveal>
 
 {/* Event Links */}
-<Reveal>
+<Reveal delay={0.3}>
 <div className="rounded-xl border border-slate-200 bg-white">
 
 <div className="flex items-center justify-between border-b border-slate-100 px-6 py-5">
@@ -312,12 +345,12 @@ Add an event and its relevant information to the website.
         </button>
         )}
     </div>
-{/* 
+
     {errors.Links?.[index]?.LinkUrls?.[0] && (
         <p className={errorClass}>
-        {errors.Links[index].LinkUrls[0]?.message}
+        {errors.Links[index]?.LinkUrls?.[0]?.message}
         </p>
-    )} */}
+    )}
     </div>
 ))}
 </div>
@@ -325,7 +358,7 @@ Add an event and its relevant information to the website.
 </Reveal>
 
 {/* Submit */}
-<Reveal>
+<Reveal delay={0.4}>
 <div className="flex justify-end border-t border-slate-200 pt-5">
 <button
 type="submit"

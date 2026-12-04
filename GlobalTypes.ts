@@ -31,12 +31,25 @@ export interface EventType {
 id?: String
 imageURL: string
 date: string
+EventTitle:string
 description: string
-Linkks: EventLinks[]
+Links: EventLinks[]
 }
 
 export interface EventLinks {
 LinkUrls: string[]
+}
+
+export interface DailyQuotes {
+    image:string
+}
+
+
+export interface SpeakerProfiles {
+speakerImageURL:string
+speakerName: string
+qualification: string
+Biography:string
 }
 
 

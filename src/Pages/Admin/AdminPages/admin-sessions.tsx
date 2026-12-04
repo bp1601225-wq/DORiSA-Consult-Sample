@@ -11,6 +11,7 @@ Zap,
 } from 'lucide-react'
 
 import { Button } from '@mui/material'
+import { Reveal } from '../../PagePrimitives'
 import { errorClass, inputClass, labelClass } from './utils'
 import {type SessionType} from "../../../../GlobalTypes"
 
@@ -73,6 +74,7 @@ return (
 {/* =====================================
 PAGE HEADER
 ===================================== */}
+<Reveal delay={0.1}>
 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
 <div>
 <div className="mb-2 flex items-center gap-2">
@@ -98,6 +100,7 @@ PAGE HEADER
 </span>
 </div>
 </div>
+</Reveal>
 
 {/* =====================================
 SESSION FORM
@@ -105,6 +108,7 @@ SESSION FORM
 <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
 
 {/* BASIC INFORMATION */}
+<Reveal delay={0.2}>
 <section className="overflow-hidden rounded-xl  bg-white shadow-sm border-l-3 border-blue-500 border-r-3 ">
 
 <div className="flex items-center gap-3 border-b border-slate-100 px-6 py-5">
@@ -193,10 +197,12 @@ className="w-full resize-y rounded-lg border border-gray-400 bg-white px-4 py-3 
 </div>
 
 </section>
+</Reveal>
 
 {/* =====================================
     PROGRAMME DETAILS
 ===================================== */}
+<Reveal delay={0.3}>
 <section className="overflow-hidden rounded-xl border-l-3 border-blue-500 bg-white shadow-sm ">
 
 <div className="flex flex-col justify-between gap-4 border-b border-slate-100 px-6 py-5 sm:flex-row sm:items-center">
@@ -355,10 +361,12 @@ className={`${inputClass} pl-10`}
 
 </div>
 </section>
+</Reveal>
 
 {/* =====================================
     FORM ACTIONS
 ===================================== */}
+<Reveal delay={0.4}>
 <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row">
 
 <button
@@ -400,6 +408,7 @@ color: '#d97706',
 </Button>
 
 </div>
+</Reveal>
 
 </form>
 </div>

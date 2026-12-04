@@ -5,6 +5,7 @@ import {
   CalendarDays,
   Quote,
   Settings,
+  Mic,
 } from 'lucide-react'
 import { NavLink } from 'react-router'
 
@@ -23,11 +24,21 @@ const navigation = [
       { label: 'Events', to: '/admin-events', icon: CalendarDays },
       {
         label: 'Daily Quotes',
-        to: '/admin/daily-motivational-quotes',
+        to: '/admin-daily',
         icon: Quote,
       },
     ],
   },
+
+   {
+    section: 'SPEAKERS',
+    items: [
+      { label: 'Speakers and Profiles', to: '/speaker-profiles', icon: Mic },
+    ],
+  },
+
+
+
   {
     section: 'SYSTEM',
     items: [
