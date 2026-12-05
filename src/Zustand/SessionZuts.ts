@@ -2,17 +2,36 @@
 import { create } from "zustand";
 import type { SessionType } from "../../GlobalTypes";
 import API from "../Configuration/API";
+import { handleAxiosError } from "../Configuration/HandleAxiosError";
+import { toast } from "sonner";
 
 type SessionStore = {
   Sessions: SessionType[];
+  FetchSessions: () => Promise<void>;
   CreateSessions: (data: SessionType) => Promise<void>;
   UpdateSessions: (data: SessionType) => Promise<boolean>;
   DeleteSessions: (id: string) => Promise<void>;
 };
 
 export const useSessionStore = create<SessionStore>((set) => ({
+
   Sessions: [],
 
+  // Fetch Sessions
+  FetchSessions: async () => {
+    try {
+      const response = await API.get("/dorisa-sessions");
+
+      set({
+        Sessions: response.data.data,
+      });
+
+    } catch (error) {
+      handleAxiosError(error);
+    }
+  },
+
+  // Create Session
   CreateSessions: async (data) => {
     try {
       const response = await API.post("/dorisa-sessions", data);
@@ -20,11 +39,15 @@ export const useSessionStore = create<SessionStore>((set) => ({
       set((state) => ({
         Sessions: [...state.Sessions, response.data.data],
       }));
+
+      toast.success(response.data.message);
+
     } catch (error) {
-      console.error(error);
+      handleAxiosError(error);
     }
   },
 
+  // Update Session
   UpdateSessions: async (data) => {
     try {
       const response = await API.patch(
@@ -38,24 +61,30 @@ export const useSessionStore = create<SessionStore>((set) => ({
         ),
       }));
 
+      toast.success(response.data.message);
       return true;
+
     } catch (error) {
-      console.error(error);
+      handleAxiosError(error);
       return false;
     }
   },
 
+  // Delete Session
   DeleteSessions: async (id) => {
     try {
-      await API.delete(`/dorisa-sessions/${id}`);
+      const response = await API.delete(`/dorisa-sessions/${id}`);
 
       set((state) => ({
         Sessions: state.Sessions.filter(
           (session) => session.id !== id
         ),
       }));
+
+      toast.success(response.data.message);
+
     } catch (error) {
-      console.error(error);
+      handleAxiosError(error);
     }
   },
 }));

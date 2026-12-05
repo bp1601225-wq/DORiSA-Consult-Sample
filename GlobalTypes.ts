@@ -21,6 +21,7 @@ Date: string
 
 
 export interface SessionType {
+    id?:string
 title: string
 description: string   
 YoutubeLink: string
