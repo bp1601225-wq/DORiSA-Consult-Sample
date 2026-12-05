@@ -5,7 +5,7 @@ import type { SubmitHandler } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useDropzone } from 'react-dropzone'
-import type { EventType } from '../../../../GlobalTypes'
+import type { EventType } from '../../../../../GlobalTypes'
 
 
 import {
@@ -18,8 +18,8 @@ X,
 Link as LinkIcon,
 } from 'lucide-react'
 
-import { Reveal } from '../../PagePrimitives'
-import { errorClass, inputClass, labelClass } from './utils'
+import { Reveal } from '../../../PagePrimitives'
+import { errorClass, inputClass, labelClass } from '../utils'
 
 // Validation
 const eventSchema = z.object({

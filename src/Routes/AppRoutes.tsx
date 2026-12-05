@@ -13,10 +13,13 @@ import SpeakersAndProfile from '../Pages/SpeakersAndProfile/SpeakersAndProfile'
 import AdminLogin from '../Pages/AdminPortal/Login'
 import AdminLayout from '../Pages/Admin/Layout/AdminLayout'
 import Dashboard from '../Pages/Admin/AdminPages/Dashboard'
-import AdminSessions from '../Pages/Admin/AdminPages/admin-sessions'
-import AdminEvents from '../Pages/Admin/AdminPages/AdminEvent'
+import AdminSessions from '../Pages/Admin/AdminPages/Sessions/admin-sessions'
+import AdminEvents from '../Pages/Admin/AdminPages/AdminEvents/AdminEvent'
 import DailyQuotes from '../Pages/Admin/AdminPages/DailyMotivationalQuotes'
-import AdminSpeakersAndProfiles from '../Pages/Admin/AdminPages/AdminSpeakersAndProfiles'
+import AdminSpeakersAndProfiles from '../Pages/Admin/AdminPages/SpeakersAndProfiles/AdminSpeakersAndProfiles'
+import AdminEventList from '../Pages/Admin/AdminPages/AdminEvents/AdminEventList'
+import SpeakersAndProfilesList from '../Pages/Admin/AdminPages/SpeakersAndProfiles/SpeakersAndProfileList'
+import AdminSessionList from '../Pages/Admin/AdminPages/Sessions/AdminSessionList'
 
 function App() {
   return (
@@ -41,11 +44,26 @@ function App() {
       <Route element={<AdminLayout />}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/admin-events" element={<AdminEvents />} />
+        <Route path="/events-list" element={<AdminEventList />} />
+
         <Route path="/admin-sessions" element={<AdminSessions />} />
+
+        <Route path="/admin-sessions-list" element={<AdminSessionList />} />
+
+       
+       
+     
         <Route path="/admin-daily" element={<DailyQuotes />} />
+        
         <Route
           path="/speaker-profiles"
           element={<AdminSpeakersAndProfiles />}
+        />
+
+
+            <Route
+          path="/speaker-profiles-list"
+          element={<SpeakersAndProfilesList />}
         />
       </Route>
     </Routes>

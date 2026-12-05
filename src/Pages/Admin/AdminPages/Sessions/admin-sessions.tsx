@@ -11,18 +11,10 @@ Zap,
 } from 'lucide-react'
 
 import { Button } from '@mui/material'
-import { Reveal } from '../../PagePrimitives'
-import { errorClass, inputClass, labelClass } from './utils'
-import {type SessionType} from "../../../../GlobalTypes"
+import { Reveal } from '../../../PagePrimitives'
+import { errorClass, inputClass, labelClass } from '../utils'
+import {type SessionType} from "../../../../../GlobalTypes"
 
-// ==========================================
-// TYPES
-// ==========================================
-
-
-// ==========================================
-// COMPONENT
-// ==========================================
 
 function AdminSessions() {
 const {

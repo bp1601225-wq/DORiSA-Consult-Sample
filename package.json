@@ -17,6 +17,7 @@
     "@mui/material": "^9.4.0",
     "@tailwindcss/postcss": "^4.3.3",
     "@tailwindcss/vite": "^4.3.3",
+    "axios": "^1.22.0",
     "framer-motion": "^13.2.0",
     "lucide-react": "^1.42.0",
     "material": "^1.0.3",
@@ -27,7 +28,8 @@
     "react-router": "^8.3.1",
     "tailwindcss": "^4.3.3",
     "ui": "^0.2.4",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",

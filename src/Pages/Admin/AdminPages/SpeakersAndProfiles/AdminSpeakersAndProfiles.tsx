@@ -10,9 +10,9 @@ import {
   Plus,
 } from 'lucide-react'
 
-import type { SpeakerProfiles } from '../../../../GlobalTypes'
-import { Reveal } from '../../PagePrimitives'
-import { errorClass, inputClass, labelClass } from './utils'
+import type { SpeakerProfiles } from '../../../../../GlobalTypes'
+import { Reveal } from '../../../PagePrimitives'
+import { errorClass, inputClass, labelClass } from '../utils'
 
 function AdminSpeakersAndProfiles() {
   const [image, setImage] = useState<File | null>(null)

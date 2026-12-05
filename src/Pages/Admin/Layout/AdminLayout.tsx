@@ -18,8 +18,7 @@ export default function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-[#f7f7f5] text-[#14213e]
-    bg-gradient-to-b from-[#f7f7f5] to-[#f7f7f5] via-[#f7f7f5]">    
+    <div className="min-h-screen bg-white">    
     
 
       {/* Mobile overlay */}
@@ -39,13 +38,9 @@ export default function AdminLayout() {
       >
         {/* Brand */}
         <div className="flex h-[78px] items-center justify-between border-b border-white/10 px-6">
-          <Link to="/" className="flex items-center">
-            <img
-              src={logo}
-              alt="DORiSA Consult"
-              className="h-10 w-auto max-w-[175px] object-contain object-left"
-            />
-          </Link>
+        <Link to="/" className="flex items-center font-bold tracking-wide text-white">
+  DORiSA <span className="ml-1 text-amber-500">CONSULT</span>
+</Link>
 
           <button
             onClick={() => setSidebarOpen(false)}
