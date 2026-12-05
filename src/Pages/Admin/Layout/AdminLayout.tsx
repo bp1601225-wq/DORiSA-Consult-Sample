@@ -11,7 +11,6 @@ import {
   ArrowUpRight,
 } from 'lucide-react'
 import { Link,  Outlet } from 'react-router'
-import logo from  "../../Pictures/logo.jpg"
 import Adminsidebar from './Sidebar'
 
 export default function AdminLayout() {
@@ -37,10 +36,8 @@ export default function AdminLayout() {
         }`}
       >
         {/* Brand */}
-        <div className="flex h-[78px] items-center justify-between border-b border-white/10 px-6">
-        <Link to="/" className="flex items-center font-bold tracking-wide text-white">
-  DORiSA <span className="ml-1 text-amber-500">CONSULT</span>
-</Link>
+        <div className="flex h-[38px] items-center justify-between border-b border-white/10 px-6">
+     
 
           <button
             onClick={() => setSidebarOpen(false)}
@@ -51,17 +48,6 @@ export default function AdminLayout() {
         </div>
 
         {/* Workspace identity */}
-        <div className="mx-4 mt-6 border border-white/10 bg-white/[0.04] px-3 py-3">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center bg-amber-600/15 text-amber-500">
-              <LayoutDashboard size={17} />
-            </div>
-            <div>
-              <p className="text-xs font-semibold text-white">Admin Workspace</p>
-              <p className="mt-1 text-[10px] text-slate-400">DORiSA Consult</p>
-            </div>
-          </div>
-        </div>
 
         {/* Navigation */}
         <nav className="flex-1 space-y-7 overflow-y-auto px-4 py-8">

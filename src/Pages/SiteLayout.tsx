@@ -50,27 +50,28 @@ function SiteLayout() {
          
               </Link>
 
-           <div className="hidden items-center gap-4 xl:flex">
+           <div className="hidden  gap-6 xl:flex flex items-center">
   {navigation.map((item) => {
     const isActive = location.pathname === item.to
+return (
+  <Link
+    key={item.to}
+    to={item.to}
+    className={`group relative whitespace-nowrap py-2 text-[13px] font-medium transition-colors duration-200 ${
+      isActive
+        ? 'text-amber-500'
+        : 'text-slate-600 hover:text-amber-600'
+    }`}
+  >
+    {item.label}
 
-    return (
-      <Link
-        key={item.to}
-        to={item.to}
-        className={`group relative whitespace-nowrap py-2 text-[12px] font-medium transition-colors duration-200 ${
-          isActive ? 'text-[#c77618]' : 'text-slate-600 hover:text-[#c77618]'
-        }`}
-      >
-        {item.label}
-
-        <span
-          className={`absolute bottom-0 left-0 h-[2px] rounded-full bg-[#c77618] transition-all duration-300 ease-out ${
-            isActive ? 'w-full' : 'w-0 group-hover:w-full'
-          }`}
-        />
-      </Link>
-    )
+    <span
+      className={`absolute bottom-0 left-0 h-[2px] rounded-full bg-amber-500 transition-all duration-300 ease-in-out ${
+        isActive ? 'w-full' : 'w-0 group-hover:w-full'
+      }`}
+    />
+  </Link>
+)
   })}
 </div>
 

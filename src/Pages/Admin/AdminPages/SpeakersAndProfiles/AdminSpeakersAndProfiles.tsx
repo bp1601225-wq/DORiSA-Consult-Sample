@@ -1,37 +1,75 @@
+
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import type { SubmitHandler } from 'react-hook-form'
 import { useDropzone } from 'react-dropzone'
+import Select from 'react-select'
 import {
   UserRound,
   Upload,
   ImagePlus,
   X,
   Plus,
+  CalendarDays,
 } from 'lucide-react'
 
 import type { SpeakerProfiles } from '../../../../../GlobalTypes'
 import { Reveal } from '../../../PagePrimitives'
 import { errorClass, inputClass, labelClass } from '../utils'
+import { useEventStore } from '../../../../Zustand/EventsZuts'
+import { Button } from '@mui/material'
+import { useSpeakerStore } from '../../../../Zustand/SpeakersZuts'
+
+type SpeakerFormValues = SpeakerProfiles & {
+  Edition: string
+}
+
+type EventOption = {
+  value: string
+  label: string
+}
+
 
 function AdminSpeakersAndProfiles() {
+
+const {Events, FetchEvents} = useEventStore()
+
   const [image, setImage] = useState<File | null>(null)
   const [preview, setPreview] = useState('')
+  const [events, setEvents] = useState<EventOption[]>([])
+  const [loadingEvents, setLoadingEvents] = useState(false)
+  const [selectedEvent, setSelectedEvent] = useState<EventOption | null>(null)
+
+const {CreateSpeaker} = useSpeakerStore()
 
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<SpeakerProfiles>({
+  } = useForm<SpeakerFormValues>({
     defaultValues: {
       speakerImageURL: '',
       speakerName: '',
       qualification: '',
       Biography: '',
+      Edition: '',
     },
   })
 
-  // Image upload
+  // FETCH EVENTS
+  useEffect(() => {
+
+    FetchEvents()
+  }, [])
+
+
+const eventOptions = Events.map((event) => ({
+  value: event.id?.toString() ?? '',
+  label: event.EventTitle,
+}))
+
+
+  // IMAGE UPLOAD
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop: (acceptedFiles) => {
       const file = acceptedFiles[0]
@@ -49,6 +87,7 @@ function AdminSpeakersAndProfiles() {
     multiple: false,
   })
 
+  // IMAGE PREVIEW
   useEffect(() => {
     if (!image) {
       setPreview('')
@@ -65,18 +104,24 @@ function AdminSpeakersAndProfiles() {
     setImage(null)
   }
 
-  // Submit speaker
-  const submitSpeaker: SubmitHandler<SpeakerProfiles> = async (data) => {
-    if (!image) return
+  // SUBMIT SPEAKER
+  const submitSpeaker: SubmitHandler<SpeakerFormValues> = async (data) => {
+    if (!image || !selectedEvent) return
 
-    const formData = new FormData()
+const formData = new FormData()
 
-    formData.append('speakerImage', image)
-    formData.append('speakerName', data.speakerName)
-    formData.append('qualification', data.qualification)
-    formData.append('Biography', data.Biography)
+formData.append('image', image)
+formData.append('EventId', selectedEvent.value)
+formData.append('Edition', data.Edition)
+formData.append('SpeakerName', data.speakerName)
+formData.append('Qualification', data.qualification)
+formData.append('Biography', data.Biography)
 
-    console.log('Speaker FormData:', formData)
+console.log(`form data is`, formData)
+
+await CreateSpeaker(formData)
+
+
   }
 
   return (
@@ -103,6 +148,67 @@ function AdminSpeakersAndProfiles() {
       </Reveal>
 
       <form onSubmit={handleSubmit(submitSpeaker)} className="space-y-5">
+
+        {/* EVENT AND EDITION */}
+        <Reveal delay={0.15}>
+          <div className="rounded-xl border border-amber-200 bg-white p-5">
+
+            <div className="mb-5 flex items-center gap-2">
+              <CalendarDays size={17} className="text-amber-600" />
+              <h2 className="text-sm font-bold text-amber-600">
+                Event Assignment
+              </h2>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+
+              {/* SELECT EVENT */}
+              <div>
+                <label className={labelClass}>
+                  Select Event <span className="text-red-500">*</span>
+                </label>
+
+               <Select
+  options={eventOptions}
+  value={selectedEvent}
+  onChange={setSelectedEvent}
+  placeholder="Select event..."
+  isClearable
+  isSearchable
+/>
+
+                {!selectedEvent && (
+                  <p className={errorClass}>
+                    Please select an event.
+                  </p>
+                )}
+              </div>
+
+              {/* EDITION */}
+              <div>
+                <label className={labelClass}>
+                  Edition <span className="text-red-500">*</span>
+                </label>
+
+                <input
+                  type="text"
+                  placeholder="e.g. 5th Business Advocacy Forum"
+                  {...register('Edition', {
+                    required: 'Edition is required',
+                  })}
+                  className={inputClass}
+                />
+
+                {errors.Edition && (
+                  <p className={errorClass}>
+                    {errors.Edition.message}
+                  </p>
+                )}
+              </div>
+
+            </div>
+          </div>
+        </Reveal>
 
         {/* SPEAKER INFORMATION */}
         <Reveal delay={0.2}>
@@ -134,7 +240,7 @@ function AdminSpeakersAndProfiles() {
                     <img
                       src={preview}
                       alt="Speaker preview"
-                      className="h-64 w-full object-cover object-top"
+                      className="h-64 w-full object-contain bg-slate-50"
                     />
 
                     <button
@@ -262,14 +368,23 @@ function AdminSpeakersAndProfiles() {
         {/* SUBMIT */}
         <Reveal delay={0.3}>
           <div className="flex justify-end border-t border-slate-200 pt-5">
-            <button
-              type="submit"
-              disabled={isSubmitting || !image}
-              className="inline-flex items-center gap-3 rounded-lg bg-[#14213e] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <Plus size={16} />
-              {isSubmitting ? 'Adding Speaker...' : 'Add Speaker'}
-            </button>
+
+<Button
+  type="submit"
+  variant="outlined"
+  disabled={isSubmitting || !image || !selectedEvent}
+  startIcon={<Plus size={16} />}
+  sx={{
+ textTransform: 'none',
+    '&:disabled': {
+      bgcolor: 'black',
+      opacity: 0.5,
+      color: '#fff',
+    },
+  }}
+>
+  {isSubmitting ? 'Adding Speaker...' : 'Add Speaker'}
+</Button>
           </div>
         </Reveal>
 

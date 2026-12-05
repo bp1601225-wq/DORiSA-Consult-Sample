@@ -20,6 +20,8 @@ Link as LinkIcon,
 
 import { Reveal } from '../../../PagePrimitives'
 import { errorClass, inputClass, labelClass } from '../utils'
+import { useEventStore } from '../../../../Zustand/EventsZuts'
+
 
 // Validation
 const eventSchema = z.object({
@@ -64,6 +66,9 @@ control,
 name: 'Links',
 })
 
+
+const {CreateEvents} = useEventStore()
+
 // Image upload
 const { getRootProps, getInputProps, isDragActive } = useDropzone({
 onDrop: (acceptedFiles) => {
@@ -102,7 +107,11 @@ const submitEvent: SubmitHandler<EventType> = async (data) => {
 
   const formData = new FormData()
 
+
+
+
   formData.append('image', image)
+  formData.append("EventTitle", data.EventTitle);
   formData.append('date', data.date)
   formData.append('description', data.description)
 
@@ -115,6 +124,8 @@ const submitEvent: SubmitHandler<EventType> = async (data) => {
     )
   )
 
+
+ await CreateEvents(formData);
 
 
 }
@@ -149,14 +160,14 @@ Add an event and its relevant information to the website.
 <Reveal delay={0.2}>
 <div className="rounded-xl border border-slate-200 bg-white">
 
-<div className="border-b border-slate-100 px-6 py-5">
+{/* <div className="border-b border-slate-100 px-6 py-5">
 <h2 className="text-sm font-bold text-[#101B32]">
     Event Information
 </h2>
 <p className="mt-1 text-xs text-slate-500">
     Provide the basic details of your event.
 </p>
-</div>
+</div> */}
 
 <div className="grid gap-5 p-6 sm:grid-cols-2">
 

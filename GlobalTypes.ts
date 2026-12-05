@@ -47,6 +47,7 @@ export interface DailyQuotes {
 
 
 export interface SpeakerProfiles {
+    id?:string
 speakerImageURL:string
 speakerName: string
 qualification: string
@@ -56,3 +57,24 @@ Biography:string
 
 
 
+export type DashboardEvent = {
+  id: string;
+  EventTitle: string;
+  date: string;
+  createdAt: string;
+};
+
+export type DashboardData = {
+  totalUsers: number;
+  totalEvents: number;
+  totalSpeakers: number;
+  totalSessions: number;
+  newUsersThisMonth: number;
+  recentEvents: DashboardEvent[];
+};
+
+// export type DashboardResponse = {
+//   success: boolean;
+//   message: string;
+//   data: DashboardData;
+// };

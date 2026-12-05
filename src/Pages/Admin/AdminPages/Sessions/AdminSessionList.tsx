@@ -11,7 +11,6 @@ import { useSessionStore } from "../../../../Zustand/SessionZuts";
 import {  useEffect, useState } from "react";
 import type { GridColDef } from "@mui/x-data-grid";
 import DataTable from "../../../../Components/DataGrid/DataGridTable";
-import RightPanel from "../../../../Components/RightPanel/RightPanel";
 import SessionDetails from "./SessionsRightPanel";
 
 function AdminSessionList() {

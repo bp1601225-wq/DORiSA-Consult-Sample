@@ -9,6 +9,8 @@ import {
 import { Link } from 'react-router'
 import { Reveal } from '../PagePrimitives'
 import logo from  "../../Pages/Pictures/logo.jpg"
+import DorisAryee from "../../images/DorisAryee.jpg"
+
 
 const focusAreas = [
   'Business Strategy',
@@ -48,7 +50,7 @@ function Home() {
     {/* Hero Content */}
     <div className="relative z-10">
       <Reveal delay={0.1}>
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#B7791F]/25 bg-[#FAF6EF] px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-[#A36A18]">
+        <div className="mb-5 inline-flex items-center gap-2 rounded-full  bg-green-100 px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-green-900">
           <Sparkles size={14} />
           BUSINESS CONSULTING & ADVISORY
         </div>
@@ -88,7 +90,7 @@ function Home() {
 
           <Link
             to="/events"
-            className="inline-flex items-center gap-2 rounded-md border border-amber-600 bg-[#FAF6EF] px-5 py-3 text-sm font-semibold text-[#A36A18] transition-all duration-200 hover:border-[#B7791F] hover:bg-[#F5EBDD]"
+            className="inline-flex items-center gap-2 rounded-md border border-amber-600  px-5 py-3 text-sm font-semibold text-amber-600 transition-all duration-200 hover:border-[#B7791F] "
           >
             <CalendarDays size={16} />
             Upcoming Events
@@ -153,11 +155,11 @@ function Home() {
         <div className="mx-auto max-w-[1320px]">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="text-[10px] font-bold tracking-[0.2em] text-[#c77618]">
+              <p className="text-[10px] font-bold tracking-[0.2em] text-amber-500">
                 WHAT WE DO
               </p>
 
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#101629] sm:text-4xl">
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#101629] sm:text-4xl animate-pulse">
                 Practical solutions. Meaningful results.
               </h2>
 
@@ -168,7 +170,7 @@ function Home() {
             </div>
 
             <Link
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#b6630b] transition hover:gap-3"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-amber-600 transition hover:gap-3"
               to="/services"
             >
               All services <ArrowRight size={16} />
@@ -181,11 +183,11 @@ function Home() {
                 key={service.number}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: false, amount: 0.2 }}
                 transition={{ duration: 0.35, delay: index * 0.08 }}
-                className="group rounded-xl border border-slate-200 bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-amber-300 hover:shadow-lg"
+                className="group rounded-xl border-l-4 rounded-lg border-green-300 bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-amber-300 hover:shadow-lg"
               >
-                <span className="text-xs font-bold tracking-widest text-[#c77618]">
+                <span className="text-xs font-bold tracking-widest text-amber-600">
                   {service.number}
                 </span>
 
@@ -199,7 +201,7 @@ function Home() {
 
                 <Link
                   to="/services"
-                  className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#b6630b] transition-all group-hover:gap-3"
+                  className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-amber-600 transition-all group-hover:gap-3"
                 >
                   Learn more <ArrowRight size={14} />
                 </Link>
@@ -210,26 +212,47 @@ function Home() {
       </Reveal>
 
       {/* CTA */}
-      <Reveal className="bg-[#14213e] px-5 py-10 text-white sm:px-8 lg:px-10">
-        <div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-5 md:flex-row md:items-center">
-          <div>
-            <p className="text-[10px] font-bold tracking-[0.2em] text-amber-300">
-              LET'S WORK TOGETHER
-            </p>
+    
+<Reveal className="relative isolate overflow-hidden bg-[#14213E] px-6 py-14 text-white sm:px-10 lg:px-14 lg:py-16">
 
-            <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-              Ready to move your organisation forward?
-            </h2>
-          </div>
+  {/* Decorative Background */}
+  <div className="pointer-events-none absolute -right-16 -top-24 -z-10 h-80 w-80 rounded-full border border-amber-600/20" />
+  <div className="pointer-events-none absolute -right-4 -top-12 -z-10 h-56 w-56 rounded-full border border-amber-600/15" />
 
-          <Link
-            to="/contact"
-            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[#c77618] px-5 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-[#14213e]"
-          >
-            Let's Talk <ArrowUpRight size={16} />
-          </Link>
-        </div>
-      </Reveal>
+  <div className="relative mx-auto flex max-w-[1180px] flex-col justify-between gap-9 md:flex-row md:items-center">
+
+    <div className="max-w-2xl">
+      <p className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.25em] text-amber-500">
+        <span className="h-px w-9 bg-amber-600" />
+        Let's work together
+      </p>
+
+      <h2 className="max-w-2xl text-2xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-3xl lg:text-4xl">
+        Ready to move your organisation forward?
+      </h2>
+
+      <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300">
+        Let's explore how the right expertise, strategic guidance
+        and professional support can help you achieve your goals.
+      </p>
+    </div>
+
+    <Link
+      to="/contact"
+      className="group inline-flex w-fit shrink-0 items-center gap-7 border border-amber-600 bg-amber-600 px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-amber-500 hover:bg-amber-700"
+    >
+      Let's Talk
+
+      <ArrowUpRight
+        size={18}
+        strokeWidth={1.8}
+        className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+      />
+    </Link>
+
+  </div>
+</Reveal>
+
 
       {/* About */}
       <Reveal className="px-5 py-14 sm:px-8 lg:px-10">
@@ -241,7 +264,7 @@ function Home() {
 
             <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#101629] sm:text-4xl">
               Building people.
-              <span className="block text-[#c77618]">
+              <span className="block text-amber-600">
                 Transforming institutions.
               </span>
             </h2>
@@ -254,7 +277,7 @@ function Home() {
             </p>
 
             <Link
-              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#b6630b] transition hover:gap-3"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-purple-500 transition hover:gap-3"
               to="/about"
             >
               About DORiSA <ArrowRight size={16} />
@@ -264,14 +287,11 @@ function Home() {
           <div className="relative">
             <img
               alt="Professionals in a collaborative business discussion"
-              className="h-[300px] w-full rounded-xl object-cover sm:h-[380px]"
-              src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85"
+              className="h-[400px] w rounded-xl  sm:h-[380px]"
+              src={DorisAryee}
             />
 
-            <div className="absolute bottom-4 right-4 rounded-lg bg-[#c77618] px-4 py-3 text-white shadow-lg">
-              <p className="text-lg font-bold">Africa-rooted.</p>
-              <p className="text-xs font-medium">Globally connected.</p>
-            </div>
+           
           </div>
         </div>
       </Reveal>
