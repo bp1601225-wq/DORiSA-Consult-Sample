@@ -174,7 +174,7 @@ return (
 
       <Link
         className="text-[10px] font-medium tracking-wide text-slate-400 transition-colors hover:text-amber-500"
-        to="/admin-portal"
+        to="/admin-login"
       >
         Admin
       </Link>

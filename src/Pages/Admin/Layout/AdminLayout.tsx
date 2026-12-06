@@ -1,7 +1,6 @@
 
 import { useState } from 'react'
 import {
-  LayoutDashboard,
   Menu,
   X,
   Bell,
@@ -12,9 +11,35 @@ import {
 } from 'lucide-react'
 import { Link,  Outlet } from 'react-router'
 import Adminsidebar from './Sidebar'
+import { useNavigate } from 'react-router'
+import { toast } from 'sonner'
+import { authClient } from '../../../lib/auth-client'
 
 export default function AdminLayout() {
+  const navigate = useNavigate()
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [signingOut, setSigningOut] = useState(false)
+
+  const handleSignOut = async () => {
+    setSigningOut(true)
+
+    try {
+      const { error } = await authClient.signOut()
+
+      if (error) {
+        toast.error(error.message)
+        return
+      }
+
+      navigate('/admin-login', { replace: true })
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : 'Unable to sign out.',
+      )
+    } finally {
+      setSigningOut(false)
+    }
+  }
 
   return (
     <div className="min-h-screen bg-white">    
@@ -64,9 +89,14 @@ export default function AdminLayout() {
             View Website
           </Link>
 
-          <button className="flex w-full items-center gap-3 px-3 py-3 text-[11px] font-medium text-slate-400 transition-colors hover:text-amber-500">
+          <button
+            type="button"
+            onClick={handleSignOut}
+            disabled={signingOut}
+            className="flex w-full items-center gap-3 px-3 py-3 text-[11px] font-medium text-slate-400 transition-colors hover:text-amber-500 disabled:cursor-not-allowed disabled:opacity-60"
+          >
             <LogOut size={16} />
-            Sign Out
+            {signingOut ? 'Signing out...' : 'Sign Out'}
           </button>
         </div>
       </aside>

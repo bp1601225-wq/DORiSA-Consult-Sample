@@ -7,10 +7,10 @@ Mic2,
 Video,
 RefreshCw,
 } from "lucide-react";
-import { handleAxiosError } from "../../../Configuration/HandleAxiosError";
-import API from "../../../Configuration/API";
-import type { DashboardData } from "../../../../GlobalTypes";
-import { Reveal } from "../../PagePrimitives";
+import { handleAxiosError } from "../../../../Configuration/HandleAxiosError";
+import API from "../../../../Configuration/API";
+import type { DashboardData } from "../../../../../GlobalTypes";
+import { Reveal } from "../../../PagePrimitives";
 
 const stats = [
 {

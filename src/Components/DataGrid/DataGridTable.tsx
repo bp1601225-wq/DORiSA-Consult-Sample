@@ -39,6 +39,7 @@ function DataTable({
         sx={{
           border: "none",
 
+
           fontSize: "12px",
           color: "#334155",
 
@@ -46,7 +47,7 @@ function DataTable({
              HEADER
           ========================= */
           "& .MuiDataGrid-columnHeaders": {
-            backgroundColor: "rgb(10, 10, 198)",
+            backgroundColor: "#101a30",
             borderBottom: "1px solid #e2e8f0",
           },
 

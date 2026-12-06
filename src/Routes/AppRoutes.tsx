@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router'
+import { Navigate, Route, Routes } from 'react-router'
 
 import AboutUs from '../Pages/AboutUs/About'
 import Contact from '../Pages/Contact/Contact'
@@ -12,7 +12,7 @@ import SpeakersAndProfile from '../Pages/SpeakersAndProfile/SpeakersAndProfile'
 
 import AdminLogin from '../Pages/AdminPortal/Login'
 import AdminLayout from '../Pages/Admin/Layout/AdminLayout'
-import Dashboard from '../Pages/Admin/AdminPages/Dashboard'
+import Dashboard from '../Pages/Admin/AdminPages/Dashboard/Dashboard'
 import AdminSessions from '../Pages/Admin/AdminPages/Sessions/admin-sessions'
 import AdminEvents from '../Pages/Admin/AdminPages/AdminEvents/AdminEvent'
 import DailyQuotes from '../Pages/Admin/AdminPages/DailyMotivationalQuotes'
@@ -20,12 +20,19 @@ import AdminSpeakersAndProfiles from '../Pages/Admin/AdminPages/SpeakersAndProfi
 import AdminEventList from '../Pages/Admin/AdminPages/AdminEvents/AdminEventList'
 import SpeakersAndProfilesList from '../Pages/Admin/AdminPages/SpeakersAndProfiles/SpeakersAndProfileList'
 import AdminSessionList from '../Pages/Admin/AdminPages/Sessions/AdminSessionList'
+import ProtectedRoute from './ProtectedRoutes'
+import AdminSettings from '../Pages/Admin/AdminPages/Settings/AdminSettings'
+import AdminUsers from '../Pages/Admin/AdminPages/UserManagement/AdminUsers'
 
 function App() {
   return (
     <Routes>
       {/* ADMIN LOGIN */}
-      <Route path="/admin-portal" element={<AdminLogin />} />
+      <Route path="/admin-login" element={<AdminLogin />} />
+      <Route
+        path="/admin-portal"
+        element={<Navigate to="/admin-login" replace />}
+      />
 
       {/* PUBLIC WEBSITE */}
       <Route element={<SiteLayout />}>
@@ -41,7 +48,13 @@ function App() {
       </Route>
 
       {/* ADMIN PORTAL */}
-      <Route element={<AdminLayout />}>
+      <Route
+        element={
+          <ProtectedRoute>
+            <AdminLayout />
+          </ProtectedRoute>
+        }
+      >
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/admin-events" element={<AdminEvents />} />
         <Route path="/events-list" element={<AdminEventList />} />
@@ -50,6 +63,7 @@ function App() {
 
         <Route path="/admin-sessions-list" element={<AdminSessionList />} />
 
+        <Route path="/users" element={<AdminUsers />} />
        
        
      
@@ -58,6 +72,12 @@ function App() {
         <Route
           path="/speaker-profiles"
           element={<AdminSpeakersAndProfiles />}
+        />
+
+  
+        <Route
+          path="/settings"
+          element={<AdminSettings />}
         />
 
 

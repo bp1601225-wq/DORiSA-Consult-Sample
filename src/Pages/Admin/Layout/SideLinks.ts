@@ -5,15 +5,27 @@
       Quote,
       Settings,
       Mic,
+      User2,
       } from 'lucide-react'
 
       export const navigationLinks = [
+
       {
       section: 'DASHBOARD',
       items: [
       { label: 'Overview', to: '/dashboard', icon: LayoutDashboard },
       ],
       },
+
+
+        {
+      section: 'USER MANAGEMENT',
+      items: [
+      { label: 'users', to: '/users', icon: User2 },
+      ],
+      },
+
+
 
     //   Session Management
       {
@@ -39,16 +51,12 @@
       label: 'Events',
       to: '/admin-events',
       icon: CalendarDays,
+
       children: [
       { label: 'All Events', to: '/events-list' },
       { label: 'Create Event', to: '/admin-events' },
       ],
       },
-
-
-
-
-
       {
       label: 'Daily Quotes',
       to: '/admin-daily',
@@ -77,7 +85,7 @@
       {
       section: 'SYSTEM',
       items: [
-      { label: 'Settings', to: '/admin/settings', icon: Settings },
+      { label: 'Settings', to: '/adminsettings', icon: Settings },
       ],
       },
       ]

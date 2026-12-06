@@ -19,6 +19,7 @@
     "@tailwindcss/postcss": "^4.3.3",
     "@tailwindcss/vite": "^4.3.3",
     "axios": "^1.22.0",
+    "better-auth": "^1.7.29",
     "framer-motion": "^13.2.0",
     "lucide-react": "^1.42.0",
     "material": "^1.0.3",

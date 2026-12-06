@@ -73,6 +73,17 @@ export type DashboardData = {
   recentEvents: DashboardEvent[];
 };
 
+export interface UserType {
+  id: string;
+  name: string;
+  email: string;
+  emailVerified: boolean;
+  image: string | null;
+  createdAt?: string;
+  updatedAt?: string;
+  role: string;
+}
+
 // export type DashboardResponse = {
 //   success: boolean;
 //   message: string;
