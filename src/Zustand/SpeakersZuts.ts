@@ -1,12 +1,12 @@
 
 import { create } from "zustand";
-import type { SpeakerProfiles } from "../../GlobalTypes";
+import type { SpeakerProfileRecord } from "../../GlobalTypes";
 import API from "../Configuration/API";
 import { handleAxiosError } from "../Configuration/HandleAxiosError";
 import { toast } from "sonner";
 
 type SpeakerStore = {
-  Speakers: SpeakerProfiles[];
+  Speakers: SpeakerProfileRecord[];
   FetchSpeakers: () => Promise<void>;
   CreateSpeaker: (data: FormData) => Promise<void>;
   UpdateSpeaker: (id: string, data: FormData) => Promise<boolean>;

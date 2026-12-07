@@ -23,6 +23,7 @@ import AdminSessionList from '../Pages/Admin/AdminPages/Sessions/AdminSessionLis
 import ProtectedRoute from './ProtectedRoutes'
 import AdminSettings from '../Pages/Admin/AdminPages/Settings/AdminSettings'
 import AdminUsers from '../Pages/Admin/AdminPages/UserManagement/AdminUsers'
+import ContactList from '../Pages/Admin/AdminPages/Contact/ContactList'
 
 function App() {
   return (
@@ -64,6 +65,7 @@ function App() {
         <Route path="/admin-sessions-list" element={<AdminSessionList />} />
 
         <Route path="/users" element={<AdminUsers />} />
+        <Route path="/contact-list" element={<ContactList />} />
        
        
      

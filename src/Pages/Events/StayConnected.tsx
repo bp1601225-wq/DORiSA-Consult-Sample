@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, User2 } from 'lucide-react'
 import { Link } from 'react-router'
 import { Reveal } from '../PagePrimitives'
 
@@ -64,9 +64,10 @@ export default function StayConnected() {
               <div className="relative mb-8 flex h-20 w-20 items-center justify-center">
                 <div className="absolute inset-0 rounded-full border border-amber-500/50 animate-[spin_12s_linear_infinite]" />
                 <div className="absolute inset-2 rounded-full border border-white/15" />
-                <span className="text-2xl font-bold tracking-tight">
+                {/* <span className="text-2xl font-bold tracking-tight">
                   D<span className="text-amber-500">.</span>
-                </span>
+                </span> */}
+                <User2 />
               </div>
 
               <h3 className="text-3xl font-bold tracking-tight">

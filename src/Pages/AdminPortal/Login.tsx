@@ -31,7 +31,8 @@ function AdminLogin() {
     if (!redirectToDashboard) return
 
     if (authSessionError) {
-      toast.error(authSessionError.message)
+      // toast.error(authSessionError.message)
+      
       setRedirectToDashboard(false)
       return
     }
@@ -72,15 +73,21 @@ function AdminLogin() {
 
       setRedirectToDashboard(true)
 
-    } catch (error) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : 'Unable to sign in. Please try again.',
-      )
-    } finally {
-      setLoading(false)
-    }
+    }  catch (error) {
+  if (!navigator.onLine) {
+    toast.error('No internet connection. Check your network.')
+  } else if (
+    error instanceof Error &&
+    (error.message.includes('fetch') ||
+      error.message.includes('network'))
+  ) {
+    toast.error('Unable to connect to the server. Please try again later.')
+  } else {
+    toast.error('Something went wrong. Please try again.')
+  }
+} finally {
+  setLoading(false)
+}
   }
 
   return (

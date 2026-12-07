@@ -9,10 +9,10 @@ const navigation = [
   { label: 'Services', to: '/services' },
   { label: 'Contact', to: '/contact' },
   { label: 'About Us', to: '/about' },
-  // { label: 'Speakers & Profiles', to: '/speakers-profiles' },
+  { label: 'Speakers & Profiles', to: '/speakers-profiles' },
   { label: 'Sessions', to: '/sessions' },
   { label: 'Events', to: '/events' },
-  { label: 'Daily Quotes', to: '/daily-motivational-quotes' },
+  // { label: 'Daily Quotes', to: '/daily-motivational-quotes' },
 ]
 
 function SiteLayout() {
@@ -76,6 +76,17 @@ return (
 </div>
 
 
+{/* Emptyu space */}
+<div>
+
+
+
+</div>
+
+{/* 
+
+
+
 
 <Link
   to="/contact"
@@ -83,7 +94,7 @@ return (
 >
   Let's Talk
   <ArrowUpRight size={14} />
-</Link>
+</Link> */}
 
               <button
                 aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}

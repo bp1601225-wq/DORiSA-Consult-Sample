@@ -6,6 +6,7 @@
       Settings,
       Mic,
       User2,
+      Mail,
       } from 'lucide-react'
 
       export const navigationLinks = [
@@ -22,6 +23,7 @@
       section: 'USER MANAGEMENT',
       items: [
       { label: 'users', to: '/users', icon: User2 },
+        { label: 'Contact Enquiries', to: '/contact-list', icon: Mail },
       ],
       },
 

@@ -1,15 +1,26 @@
 
 
-export interface ContactUsType {
-
-id?: String
-FullName:string
-BusinessEmail:string,
-Organisation:string,
-Area_of_interest:string,
-HelpNotes:string
-
+export interface ContactUsType  {
+  id?:string
+  name: string
+  email: string
+  phone: string
+  organisation: string
+  preferredContact: 'Email' | 'Phone' | 'WhatsApp'
+  service: string
+  timeline:
+    | 'Immediately'
+    | 'Within one month'
+    | 'Within three months'
+    | 'Within six months'
+    | 'More than six months'
+    | 'Flexible'
+  message: string
+  status?: string
+  createdAt?: string
+  updatedAt?: string
 }
+
 
 interface SessionItem {
 ProgrameName: string
@@ -54,6 +65,22 @@ qualification: string
 Biography:string
 }
 
+export interface SpeakerProfileRecord {
+  id?: string
+  SpeakerName: string
+  SpeakerImageURL?: string
+  Qualification?: string
+  Biography?: string
+  Edition?: string
+  EventId?: string
+  Event?: {
+    id?: string
+    EventTitle?: string
+    description?: string
+    date?: string
+  } | null
+}
+
 
 
 
@@ -74,11 +101,11 @@ export type DashboardData = {
 };
 
 export interface UserType {
-  id: string;
+  id?: string;
   name: string;
   email: string;
-  emailVerified: boolean;
-  image: string | null;
+  // emailVerified: boolean;
+  image?: string | null;
   createdAt?: string;
   updatedAt?: string;
   role: string;

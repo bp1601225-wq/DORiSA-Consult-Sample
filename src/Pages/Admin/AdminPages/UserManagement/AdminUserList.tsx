@@ -4,15 +4,21 @@ import {
 } from "lucide-react";
 
 import { Reveal } from "../../../PagePrimitives";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import type { GridColDef } from "@mui/x-data-grid";
 import DataTable from "../../../../Components/DataGrid/DataGridTable";
 import { useUserStore } from "../../../../Zustand/UsersZuts";
+import AdminUserPanel from "./DetailedUsers";
 useUserStore
 
 function AdminUserList() {
 
   const { FetchUsers, Users } = useUserStore();
+
+  const [storedUser, setStoredUser] = useState<any>(null)
+
+  const [openPanel, setOpenPanel]  = useState<boolean>(false)
+
 
   useEffect(() => {
     FetchUsers();
@@ -88,6 +94,14 @@ function AdminUserList() {
               rows={Users}
               columns={columns}
               loading={false}
+              onRowClick={(params:any)=>
+              {
+
+                setStoredUser(params.row)
+                setOpenPanel(true)
+              }
+
+              }
             />
           </div>
 
@@ -99,6 +113,15 @@ function AdminUserList() {
 
         </div>
       </Reveal>
+
+
+
+<AdminUserPanel
+  open={openPanel}
+  onClose={() => setOpenPanel(false)}
+  user={storedUser}
+  // onSave={handleSave}
+/>
 
     </div>
   );
