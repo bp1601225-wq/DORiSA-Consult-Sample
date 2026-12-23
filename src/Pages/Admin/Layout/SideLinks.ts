@@ -84,10 +84,10 @@
       },
       ],
       },
-      {
-      section: 'SYSTEM',
-      items: [
-      { label: 'Settings', to: '/adminsettings', icon: Settings },
-      ],
-      },
+      // {
+      // section: 'SYSTEM',
+      // items: [
+      // { label: 'Settings', to: '/adminsettings', icon: Settings },
+      // ],
+      // },
       ]

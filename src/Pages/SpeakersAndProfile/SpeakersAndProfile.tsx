@@ -1,13 +1,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  ArrowRight,
   CalendarDays,
   ChevronLeft,
   ChevronRight,
   LoaderCircle,
   UserRound,
-  Users,
   GraduationCap,
 } from "lucide-react";
 import type { SpeakerProfileRecord } from "../../../GlobalTypes";
@@ -45,9 +43,13 @@ export default function SpeakersAndProfile() {
   const events = useEventStore((state) => state.Events);
   const fetchEvents = useEventStore((state) => state.FetchEvents);
 
+  // States
   const [loading, setLoading] = useState(true);
   const [expandedEdition, setExpandedEdition] = useState<string | null>(null);
 
+
+
+  
   useEffect(() => {
     let active = true;
 

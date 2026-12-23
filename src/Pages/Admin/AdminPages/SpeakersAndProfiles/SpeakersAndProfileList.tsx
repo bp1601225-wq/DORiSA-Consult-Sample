@@ -12,13 +12,19 @@ import type { GridColDef } from "@mui/x-data-grid";
 import DataTable from "../../../../Components/DataGrid/DataGridTable";
 import { useSpeakerStore } from "../../../../Zustand/SpeakersZuts";
 import SpeakerDetails from "./SpeakerDetails";
+
 function SpeakersAndProfilesList() {
   const navigate = useNavigate();
 
   const { FetchSpeakers, Speakers } = useSpeakerStore();
 
-  const [Data, setData] = useState<any>(null);
+  const [SelectedSpeakerId, setSelectedSpeakerId] = useState<string | null>(null);
   const [isOpen, setOpen] = useState<boolean>(false);
+
+  // Always get the latest speaker data from Zustand
+  const Data = Speakers.find(
+    (speaker: any) => speaker.id === SelectedSpeakerId
+  );
 
   useEffect(() => {
     FetchSpeakers();
@@ -128,7 +134,7 @@ function SpeakersAndProfilesList() {
               columns={columns}
               loading={false}
               onRowClick={(params: any) => {
-                setData(params.row);
+                setSelectedSpeakerId(params.row.id);
                 setOpen(true);
               }}
             />
@@ -145,6 +151,7 @@ function SpeakersAndProfilesList() {
 
       {/* RIGHT PANEL */}
       <SpeakerDetails
+        key={Data?.id}
         open={isOpen}
         onClose={() => setOpen(false)}
         data={Data}

@@ -4,12 +4,13 @@ import type { SpeakerProfileRecord } from "../../GlobalTypes";
 import API from "../Configuration/API";
 import { handleAxiosError } from "../Configuration/HandleAxiosError";
 import { toast } from "sonner";
+import { Speaker } from "lucide-react";
 
 type SpeakerStore = {
   Speakers: SpeakerProfileRecord[];
   FetchSpeakers: () => Promise<void>;
   CreateSpeaker: (data: FormData) => Promise<void>;
-  UpdateSpeaker: (id: string, data: FormData) => Promise<boolean>;
+  UpdateSpeaker: (data: any) => Promise<boolean>;
   DeleteSpeaker: (id: string) => Promise<void>;
 };
 
@@ -24,6 +25,7 @@ export const useSpeakerStore = create<SpeakerStore>((set) => ({
       set({
         Speakers: response.data.data,
       });
+console.log(`Response is`, response.data.data)
 
     } catch (error) {
       handleAxiosError(error);
@@ -47,16 +49,16 @@ export const useSpeakerStore = create<SpeakerStore>((set) => ({
   },
 
   // UPDATE SPEAKER
-  UpdateSpeaker: async (id, data) => {
+  UpdateSpeaker: async (data) => {
     try {
-      const response = await API.patch(
-        `/dorisa-speakers/${id}`,
+      const response = await API.put(
+        `/update-dorisa-speakers`,
         data
       );
 
       set((state) => ({
         Speakers: state.Speakers.map((speaker) =>
-          speaker.id === id ? response.data.data : speaker
+          speaker.id === data.id ? response.data.data : speaker
         ),
       }));
 
