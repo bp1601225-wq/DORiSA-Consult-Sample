@@ -5,6 +5,7 @@ import './index.css'
 
 import { BrowserRouter } from 'react-router'
 import { Toaster } from 'sonner'
+import NetworkStatus from './Pages/Extras/NetworkStatus'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -16,6 +17,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         duration={4000}
       />
 
+      <NetworkStatus />
       <App />
     </BrowserRouter>
   </React.StrictMode>,
