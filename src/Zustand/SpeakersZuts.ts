@@ -4,7 +4,6 @@ import type { SpeakerProfileRecord } from "../../GlobalTypes";
 import API from "../Configuration/API";
 import { handleAxiosError } from "../Configuration/HandleAxiosError";
 import { toast } from "sonner";
-import { Speaker } from "lucide-react";
 
 type SpeakerStore = {
   Speakers: SpeakerProfileRecord[];

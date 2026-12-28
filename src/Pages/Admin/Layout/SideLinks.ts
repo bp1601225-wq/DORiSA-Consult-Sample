@@ -3,7 +3,6 @@
       Mic2,
       CalendarDays,
       Quote,
-      Settings,
       Mic,
       User2,
       Mail,

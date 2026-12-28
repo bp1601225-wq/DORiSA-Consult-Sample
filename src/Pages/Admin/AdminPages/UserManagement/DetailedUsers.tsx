@@ -26,7 +26,7 @@ function AdminUserPanel({
     role: "USER",
   });
 
-  const [loading, setLoading] = useState(false);
+  const [loading] = useState(false);
 
   useEffect(() => {
     if (user) {

@@ -1,7 +1,7 @@
 
 
 import Select from 'react-select'
-import type { Props as SelectProps, GroupBase } from 'react-select'
+import type {  GroupBase } from 'react-select'
 
 
 

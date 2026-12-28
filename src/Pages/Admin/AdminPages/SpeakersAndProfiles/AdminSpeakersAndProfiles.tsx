@@ -36,8 +36,6 @@ const {Events, FetchEvents} = useEventStore()
 
   const [image, setImage] = useState<File | null>(null)
   const [preview, setPreview] = useState('')
-  const [events, setEvents] = useState<EventOption[]>([])
-  const [loadingEvents, setLoadingEvents] = useState(false)
   const [selectedEvent, setSelectedEvent] = useState<EventOption | null>(null)
 
 const {CreateSpeaker} = useSpeakerStore()

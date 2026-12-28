@@ -38,11 +38,9 @@ z.string().url('Enter a valid URL').or(z.literal(''))
 ),
 })
 
-interface AdminEventsProps {
-onSubmit?: (formData: FormData) => void | Promise<void>
-}
 
-export default function AdminEvents({ onSubmit }: AdminEventsProps) {
+
+export default function AdminEvents() {
 const [image, setImage] = useState<File | null>(null)
 const [preview, setPreview] = useState('')
 

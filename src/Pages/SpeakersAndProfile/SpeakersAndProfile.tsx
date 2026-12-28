@@ -8,7 +8,6 @@ LoaderCircle,
 UserRound,
 GraduationCap,
 } from "lucide-react";
-import type { SpeakerProfileRecord } from "../../../GlobalTypes";
 import { useEventStore } from "../../Zustand/EventsZuts";
 import { useSpeakerStore } from "../../Zustand/SpeakersZuts";
 import { Reveal } from "../PagePrimitives";
