@@ -331,12 +331,16 @@ return (
       <article className="group min-w-0">
         <div className="relative aspect-[4/4.5] overflow-hidden bg-[#e9e4da]">
           {getImage(speaker.SpeakerImageURL) ? (
-            <img
-              src={getImage(speaker.SpeakerImageURL)}
-              alt={speaker.SpeakerName}
-              loading="lazy"
-              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
-            />
+         <img
+  key={speaker.SpeakerImageURL}
+  src={getImage(speaker.SpeakerImageURL)}
+  alt={speaker.SpeakerName}
+  loading="eager"
+  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+  onError={(e) => {
+    console.error("Speaker image failed:", e.currentTarget.src);
+  }}
+/>
           ) : (
             <div className="flex h-full items-center justify-center">
               <UserRound
