@@ -2,7 +2,7 @@
 
 /* DORiSA Sidebar Scrollbar */
 nav::-webkit-scrollbar {
-  width: 5px;
+  width: 3px;
 }
 
 nav::-webkit-scrollbar-track {
@@ -22,4 +22,28 @@ nav::-webkit-scrollbar-thumb:hover {
 nav {
   scrollbar-width: thin;
   scrollbar-color: #d69b38 #101a30;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 2px;
+}
+
+::-webkit-scrollbar-track {
+  background: #171717;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #fbbf24; /* Amber 400 */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d97706; /* Amber 600 */
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #fbbf24 transparent;
 }

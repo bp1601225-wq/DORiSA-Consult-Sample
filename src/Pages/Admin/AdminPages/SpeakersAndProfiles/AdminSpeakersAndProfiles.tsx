@@ -115,8 +115,6 @@ formData.append('SpeakerName', data.speakerName)
 formData.append('Qualification', data.qualification)
 formData.append('Biography', data.Biography)
 
-console.log(`form data is`, formData)
-
 await CreateSpeaker(formData)
 
 

@@ -96,10 +96,7 @@ setPreview('')
 
 //  Submit Event
 const submitEvent: SubmitHandler<EventType> = async (data) => {
-  console.log('1. Form Data:', data)
-
   if (!image) {
-    console.log('No image selected')
     return
   }
 

@@ -63,8 +63,6 @@ details: data.details.map((item) => ({
 })),
 }
 
-console.log('Session Data:', payload)
-
 await CreateSessions(payload)
 
 // Connect your API submission here

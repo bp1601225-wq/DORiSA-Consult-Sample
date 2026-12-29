@@ -24,7 +24,6 @@ export const useSpeakerStore = create<SpeakerStore>((set) => ({
       set({
         Speakers: response.data.data,
       });
-console.log(`Response is`, response.data.data)
 
     } catch (error) {
       handleAxiosError(error);

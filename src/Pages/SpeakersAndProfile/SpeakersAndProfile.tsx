@@ -385,7 +385,7 @@ return (
             About the speaker
           </p>
 
-          <p className="whitespace-pre-line text-sm leading-7 text-slate-500">
+          <p className="whitespace-pre-line text-sm leading-7 text-slate-500 h-130 overflow-y-scroll">
             {speaker.Biography || "Biography unavailable."}
           </p>
         </div>
