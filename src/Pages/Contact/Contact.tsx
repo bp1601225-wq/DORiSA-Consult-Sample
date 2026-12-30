@@ -104,7 +104,7 @@ function Contact() {
   return (
     <>
       {/* Introduction */}
-<section className="relative overflow-hidden border-l-7 rounded-2xl m-5 px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+<section className="relative overflow-hidden  rounded-2xl m-5 px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
   <div className="mx-auto max-w-[1100px]">
     <Reveal>
       <div className="grid gap-12 lg:grid-cols-[1.4fr_0.6fr] lg:items-center">

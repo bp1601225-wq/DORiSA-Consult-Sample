@@ -9,7 +9,7 @@ type EventStore = {
   Events: EventType[];
   FetchEvents: () => Promise<void>;
   CreateEvents: (data: FormData) => Promise<void>;
-  UpdateEvents: (id: string, data: FormData) => Promise<boolean>;
+  UpdateEvents: (data: any) => Promise<boolean>;
   DeleteEvents: (id: string) => Promise<void>;
 };
 
@@ -46,28 +46,28 @@ export const useEventStore = create<EventStore>((set) => ({
     }
   },
 
-  // UPDATE EVENT
-  UpdateEvents: async (id, data) => {
-    try {
-      const response = await API.patch(
-        `/dorisa-events/${id}`,
-        data
-      );
+// UPDATE EVENT
+UpdateEvents: async (data) => {
+  try {
+    const response = await API.put(
+      "/dorisa-events/",
+      data
+    );
 
-      set((state) => ({
-        Events: state.Events.map((event) =>
-          event.id === id ? response.data.data : event
-        ),
-      }));
+    set((state) => ({
+      Events: state.Events.map((event) =>
+        event.id === data.id ? response.data.data : event
+      ),
+    }));
 
-      toast.success(response.data.message);
-      return true;
+    toast.success(response.data.message);
+    return true;
 
-    } catch (error) {
-      handleAxiosError(error);
-      return false;
-    }
-  },
+  } catch (error) {
+    handleAxiosError(error);
+    return false;
+  }
+},
 
   // DELETE EVENT
   DeleteEvents: async (id) => {

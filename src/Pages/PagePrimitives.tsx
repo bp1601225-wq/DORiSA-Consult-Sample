@@ -48,7 +48,7 @@ export function PageIntro({
 }: PageIntroProps) {
   return (
     <Reveal className="bg-[radial-gradient(ellipse_at_80%_50%,#fff5df_0%,#ffffff_55%)] px-5 py-12 sm:px-8 sm:py-14 lg:px-12 lg:py-16">
-      <div className="mx-auto max-w-[1320px] rounded-lg border-l-4 border-blue-700 bg-white/50 pl-5 backdrop-blur-sm sm:pl-7">
+      <div className="mx-auto max-w-[1320px] rounded-lg  border-blue-700 bg-white/50 pl-5 backdrop-blur-sm sm:pl-7">
         <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#c77618]">
           {eyebrow}
         </p>
