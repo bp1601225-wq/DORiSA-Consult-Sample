@@ -37,12 +37,14 @@ const {CreateUsers, Users} = useUserStore()
   })
 
   const onSubmit = async (data: UserFormData) => {
-    // console.log(data)
+    console.log(data)
 
-    
-await CreateUsers(data)
 
     // Connect your create user API here later.
+    
+
+await CreateUsers(data)
+
 
     reset()
     setOpen(false)

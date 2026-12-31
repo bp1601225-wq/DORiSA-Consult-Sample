@@ -46,7 +46,7 @@ CreateUsers: async (data) => {
   // UPDATE USER
   UpdateUser: async (data) => {
     try {
-      const response = await API.patch(
+      const response = await API.put(
         `/dorisa-users`,
         data
       );

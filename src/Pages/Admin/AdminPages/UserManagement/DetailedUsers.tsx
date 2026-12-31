@@ -2,9 +2,11 @@
 
 
 import { useEffect, useState } from "react";
-import { Save, UserRound, Mail, ShieldCheck } from "lucide-react";
+import { Save, UserRound, Mail, ShieldCheck, Hand } from "lucide-react";
 import RightPanel from "../../../../Components/RightPanel/RightPanel";
 import { Button } from "@mui/material";
+import { handleAxiosError } from "../../../../Configuration/HandleAxiosError";
+import { useUserStore } from "../../../../Zustand/UsersZuts";
 
 interface AdminUserPanelProps {
   open: boolean;
@@ -19,6 +21,10 @@ function AdminUserPanel({
   user,
 //   onSave,
 }: AdminUserPanelProps) {
+
+
+  const {UpdateUser} = useUserStore()
+
   const [formData, setFormData] = useState({
     id: "",
     name: "",
@@ -26,7 +32,7 @@ function AdminUserPanel({
     role: "USER",
   });
 
-  const [loading] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -42,11 +48,31 @@ function AdminUserPanel({
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
+
+
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
   };
+
+
+  async function HandleSubmit(){
+
+    try {
+      setLoading(true)
+
+console.log(`form data is`, formData)
+await UpdateUser(formData)
+
+    } catch (error){
+      handleAxiosError(error)
+    } finally {
+      setLoading(false)
+    }
+
+  }
+
 
 
   return (
@@ -168,7 +194,8 @@ function AdminUserPanel({
   </Button>
 
   <Button
-    type="submit"
+    // type="submit"
+    onClick={HandleSubmit}
     variant="contained"
     disabled={loading}
     startIcon={<Save size={16} />}

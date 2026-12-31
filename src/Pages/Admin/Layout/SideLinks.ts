@@ -6,6 +6,7 @@
       Mic,
       User2,
       Mail,
+      Book,
       } from 'lucide-react'
 
       export const navigationLinks = [
@@ -83,6 +84,31 @@
       },
       ],
       },
+{
+  section: 'Particulars',
+  items: [
+    {
+      label: 'My Particulars',
+      to: '/particulars',
+      icon: Book,
+    children: [
+        {
+          label: 'Social Media',
+          to: '/particulars-social',
+        },
+        {
+          label: 'Upload Documents',
+          to: '/particulars-ask',
+        },
+        {
+          label: 'All Documents',
+          to: '/particulars-all',
+        },
+      ],
+    },
+  ],
+},
+
       // {
       // section: 'SYSTEM',
       // items: [

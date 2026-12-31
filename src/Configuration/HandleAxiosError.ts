@@ -6,6 +6,9 @@ export const handleAxiosError = (error: unknown) => {
   if (axios.isAxiosError(error)) {
     const data = error.response?.data;
 
+    
+
+
     // Backend validation errors
     if (Array.isArray(data?.errors) && data.errors.length > 0) {
       data.errors.forEach((item: unknown) => {

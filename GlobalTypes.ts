@@ -111,6 +111,21 @@ export interface UserType {
   role: string;
 }
 
+
+
+export interface DocumentType {
+  id: string;
+  name: string;
+  originalName: string;
+  filename: string;
+  path: string;
+  mimetype: string;
+  size: number;
+  createdAt: string;
+  updatedAt: string;
+};
+
+
 // export type DashboardResponse = {
 //   success: boolean;
 //   message: string;
