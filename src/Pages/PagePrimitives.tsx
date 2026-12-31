@@ -23,6 +23,7 @@ export function Reveal({
     <motion.section
       className={className}
       initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{
         once: false,

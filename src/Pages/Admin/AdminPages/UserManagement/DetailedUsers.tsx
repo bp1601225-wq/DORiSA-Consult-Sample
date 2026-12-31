@@ -2,7 +2,7 @@
 
 
 import { useEffect, useState } from "react";
-import { Save, UserRound, Mail, ShieldCheck, Hand } from "lucide-react";
+import { Save, UserRound, Mail, ShieldCheck,  } from "lucide-react";
 import RightPanel from "../../../../Components/RightPanel/RightPanel";
 import { Button } from "@mui/material";
 import { handleAxiosError } from "../../../../Configuration/HandleAxiosError";
