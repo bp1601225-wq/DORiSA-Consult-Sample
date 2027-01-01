@@ -16,14 +16,21 @@ import type { EventType } from '../../../GlobalTypes'
 import { Reveal } from '../PagePrimitives'
 import StayConnected from './StayConnected'
 import { useEventStore } from '../../Zustand/EventsZuts'
+import DisplayEventModalOnClick from './EventsModal'
 
 function Events() {
 const events = useEventStore((state) => state.Events)
 const fetchEvents = useEventStore((state) => state.FetchEvents)
 const [loading, setLoading] = useState(true)
 
+const [ImageOpenModal, setImageOpenModal] = useState<boolean>(false)
+const [storedImage, setStoredImage] = useState<string>("")
+
 const upcomingEvent = events[0]
 const otherEvents = events.slice(1)
+
+// log stored image
+console.log(`stored image is`, storedImage)
 
 useEffect(() => {
 let active = true
@@ -47,6 +54,7 @@ function getEventImage(imageURL: string) {
 const apiUrl = import.meta.env.VITE_API_URL
 return apiUrl && imageURL ? `${apiUrl}/uploads/${imageURL}` : ''
 }
+
 
 function formatEventDate(value: string) {
 if (!value) return 'Date to be announced'
@@ -408,7 +416,14 @@ return (
           key={event.id?.toString() || `${event.EventTitle}-${index}`}
         >
           <article className="group flex h-full flex-col">
-            <div className="relative aspect-[5/4] overflow-hidden bg-[#F0F2F5]">
+            <div className="relative aspect-[5/4] overflow-hidden bg-[#F0F2F5]"
+            onClick={()=>{
+                setImageOpenModal(true)
+                setStoredImage(imageUrl)
+
+                console.log(storedImage)
+            }}
+            >
               {imageUrl ? (
                 <img
                   src={imageUrl}
@@ -516,8 +531,19 @@ return (
 </div>
 </Reveal>
 </section>
+{/* Display image Modal */}
+
+{ImageOpenModal && (
+    <DisplayEventModalOnClick
+        imageURL={storedImage}
+        onClose={() => setImageOpenModal(false)}
+    />
+)}
 </>
 )
+
+
 }
+
 
 export default Events

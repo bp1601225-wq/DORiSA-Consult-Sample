@@ -56,6 +56,7 @@ export default function AddDocuments() {
     return FileText;
   };
 
+  // Upload to API BackEnd
   const handleUpload = async () => {
     if (!documents.length) return;
 

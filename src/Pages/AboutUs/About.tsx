@@ -57,7 +57,7 @@ function AboutUs() {
       </div>
 
       <h2 className="text-3xl font-semibold leading-tight tracking-[-0.04em] text-[#14213e] sm:text-4xl">
-        Our purpose, vision <span className="text-amber-700">& mission.</span>
+        Our purpose, vision <span className="text-amber-400">& mission.</span>
       </h2>
 
       <p className="mt-3 max-w-xl text-sm leading-6 text-slate-500">
@@ -74,7 +74,7 @@ function AboutUs() {
         {/* <div className="absolute right-0 top-0 h-[2px] w-0 bg-[#c77618] transition-all duration-300 group-hover:w-full" /> */}
 
         <div className="flex items-center justify-between">
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#c77618]">
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400">
             01 / OUR PURPOSE
           </span>
           <span className="text-3xl font-light text-slate-200">P</span>
@@ -230,7 +230,7 @@ function AboutUs() {
         </div>
 
         <h2 className="text-4xl font-semibold leading-tight tracking-[-0.04em] text-[#14213e] sm:text-4xl animate-pulse">
-          The principles that <span className="text-amber-600">define us.</span>
+          The principles that <span className="text-amber-400">define us.</span>
         </h2>
       </div>
 

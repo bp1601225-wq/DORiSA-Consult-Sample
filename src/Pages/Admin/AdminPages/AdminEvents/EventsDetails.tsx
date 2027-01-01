@@ -541,80 +541,71 @@ return (
 
 
 {/* Show modal */}
+{openModal && (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4 transition-opacity duration-300">
 
-{openModal && <>
-<div className=" fixed inset-0
-          bg-black/50
-          z-[100]
-          transition-opacity duration-300">
+        <div className="w-full max-w-md rounded-xl border border-gray-100 bg-white p-5 shadow-xl">
 
+            <div className="flex items-start gap-3">
+                <TriangleAlert size={22} className="mt-1 shrink-0 text-red-500" />
 
-<div className="bg-white max-w-300 border-white shadow fixed top-50 right-60 rounded-lg z-[100] opacity-100 visible">
+                <div>
+                    <h3 className="font-semibold text-gray-900">
+                        Confirm deletion
+                    </h3>
 
-<p className="flex gap-2 p-5 text-red-500 ">
-<TriangleAlert color="red" />
-  Note, This will permanently delete 
-  <span className="text-blue-500">{data.EventTitle} EventTitle</span>
-   </p>
+                    <p className="mt-2 text-sm leading-6 text-gray-500">
+                        Note, this will permanently delete{" "}
+                        <span className="font-semibold text-blue-600">
+                            {data.EventTitle}
+                        </span>.
+                        This action cannot be undone.
+                    </p>
+                </div>
+            </div>
 
-<div className="flex items-center justify-center gap-3 mb-2">
-   <Button
-            onClick={async ()=>{
-              try {
-                setLoading(true)
-             await DeleteEvents(data.id)
+            <div className="mt-6 flex justify-end gap-3">
 
-              } catch (error){
-                // store handles errors
-              } finally {
-                setLoading(false)
-             setOpenModal(false)
-onClose
-              }
-            }}
-            variant="outlined"
-            sx={{
-              textTransform: "none",
-              fontSize: 11,
-              color:"red",
-              border:"1px solid red"
-            }}
-          >
+                <button
+                    type="button"
+                    disabled={loading}
+                    onClick={() => setOpenModal(false)}
+                    className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-600 transition hover:bg-gray-50 disabled:opacity-50"
+                >
+                    Cancel
+                </button>
 
-{loading ? <>
+                <button
+                    type="button"
+                    disabled={loading}
+                    onClick={async () => {
+                        try {
+                            setLoading(true)
+                            await DeleteEvents(data.id)
+                            setOpenModal(false)
+                            onClose?.()
+                        } catch (error) {
+                            // Store handles errors
+                        } finally {
+                            setLoading(false)
+                        }
+                    }}
+                    className="flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                    {loading ? (
+                        <>
+                            <Loader2 size={16} className="animate-spin" />
+                            Deleting...
+                        </>
+                    ) : (
+                        "Confirm"
+                    )}
+                </button>
 
-<span className="flex items-center gap-3">
-
-<Loader2 size={18} className="animate-spin"/>
-Deleting ....
-</span>
-
-</> : <>
-            Confirm
-
-</> }
-          </Button>
-
-           <Button
-            onClick={()=>setOpenModal(false)}
-            variant="outlined"
-            sx={{
-              textTransform: "none",
-              fontSize: 11,
-              color:"blue",
-              border:"1px solid blue"
-            }}
-          >
-            Cancel
-          </Button>
-
-</div>
-
-</div>
-
-  </div>
-
-</>}
+            </div>
+        </div>
+    </div>
+)}
 
 
 </div>

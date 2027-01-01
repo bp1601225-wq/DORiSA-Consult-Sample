@@ -18,7 +18,7 @@ import { authClient, isAdminUser } from '../../lib/auth-client'
 function AdminLogin() {
   const navigate = useNavigate()
 
-  const { data: authSession, error: authSessionError } =
+  const { data: authSession, error: authSessionError , isPending} =
     authClient.useSession()
 
   const [email, setEmail] = useState('')
@@ -26,6 +26,22 @@ function AdminLogin() {
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [redirectToDashboard, setRedirectToDashboard] = useState(false)
+
+
+// const IsCheckingAdmin = isPending
+
+// if (IsCheckingAdmin){
+//     return (
+//       <main className="flex min-h-screen items-center justify-center bg-[#FBF8F2]">
+//         <div className="flex flex-col items-center gap-4">
+//           <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#14213E]/15 border-t-amber-600" />
+//           <p className="text-sm font-medium text-[#14213E]">
+//             Loading...
+//           </p>
+//         </div>
+//       </main>
+//     )
+// }
 
   useEffect(() => {
     if (!redirectToDashboard) return
@@ -36,6 +52,9 @@ function AdminLogin() {
       setRedirectToDashboard(false)
       return
     }
+
+    // check fror auth
+//  IsCheckingAdmin
 
     if (authSession?.user && isAdminUser(authSession.user)) {
       navigate('/dashboard', { replace: true })

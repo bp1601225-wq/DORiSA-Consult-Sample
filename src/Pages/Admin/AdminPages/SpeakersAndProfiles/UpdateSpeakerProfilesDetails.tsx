@@ -10,6 +10,7 @@ type SpeakerEditFormValues = {
   SpeakerName: string;
   Qualification: string;
   Biography: string;
+  Edition:string,
   EventId: string;
 };
 
@@ -28,6 +29,7 @@ export function UpdateSpeakerDetails({ data }: Props) {
     defaultValues: {
       id: data.id ?? "",
       SpeakerName: data.SpeakerName ?? "",
+      Edition: data.Edition ?? "",
       Qualification: data.Qualification ?? "",
       Biography: data.Biography ?? "",
       EventId: data.EventId ?? data.Event?.id ?? "",
@@ -74,6 +76,18 @@ export function UpdateSpeakerDetails({ data }: Props) {
         </label>
         <input
           {...register("SpeakerName")}
+          placeholder="Enter speaker's full name"
+          className="w-full border border-white bg-transparent px-3 py-2 text-sm text-white outline-none placeholder:text-slate-400 focus:border-white"
+        />
+      </div>
+
+
+      <div>
+        <label className="mb-1 block text-sm font-medium">
+          Edition
+        </label>
+        <input
+          {...register("Edition")}
           placeholder="Enter speaker's full name"
           className="w-full border border-white bg-transparent px-3 py-2 text-sm text-white outline-none placeholder:text-slate-400 focus:border-white"
         />

@@ -59,7 +59,7 @@ function Home() {
       <Reveal delay={0.2}>
         <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.1] tracking-tight text-[#14213E] sm:text-5xl lg:text-[58px]">
           Building better businesses
-          <span className="block text-amber-600">
+          <span className="block text-amber-400">
             for the future.
           </span>
         </h1>
@@ -90,7 +90,7 @@ function Home() {
 
           <Link
             to="/events"
-            className="inline-flex items-center gap-2 rounded-md border border-amber-600  px-5 py-3 text-sm font-semibold text-amber-600 transition-all duration-200 hover:border-[#B7791F] "
+            className="inline-flex items-center gap-2 rounded-md border border-amber-400  px-5 py-3 text-sm font-semibold text-amber-400 transition-all duration-200 hover:border-[#B7791F] "
           >
             <CalendarDays size={16} />
             Upcoming Events

@@ -120,15 +120,15 @@ return (
       <div className="mx-auto max-w-7xl px-5 pb-12 pt-14 sm:px-8 sm:pb-16 sm:pt-20 lg:px-12">
         <div className="max-w-3xl">
           <div className="mb-5 flex items-center gap-3">
-            <span className="h-px w-9 bg-amber-600" />
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-amber-700">
+            <span className="h-px w-9 bg-amber-400" />
+            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-amber-400">
               DORiSA Business Advocacy Forum
             </p>
           </div>
 
           <h1 className="max-w-2xl text-4xl font-semibold leading-[1.12] tracking-tight text-[#14213e] sm:text-5xl lg:text-6xl">
             The people behind
-            <span className="block font-normal text-amber-700">
+            <span className="block font-normal text-amber-400">
               the conversations.
             </span>
           </h1>
@@ -213,13 +213,16 @@ return (
                         : "bg-transparent text-[#14213e] hover:bg-white"
                       }`}
                   >
-                    <span
+                    {/* <span
                       className={`text-[10px] font-bold uppercase tracking-[0.18em] ${isActive ? "text-amber-400" : "text-amber-700"
                         }`}
                     >
                       Edition {String(index + 1).padStart(2, "0")}
-                    </span>
+                    </span> */}
 
+                        <span className="text-amber-400 font-bold tracking-wider">
+                          Business Advocary Forum
+                        </span>
                     <span className="mt-2 max-w-[175px] truncate text-sm font-semibold">
                       {group.edition}
                     </span>
